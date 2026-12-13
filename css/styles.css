@@ -276,7 +276,6 @@ b {
     font-weight: var(--weigth-bold);
 }
 
-
 /* ---------- Botón Inferior ---------- */
 .base_boton {
     width: 100%;
@@ -304,6 +303,223 @@ b {
     box-shadow: 0px 0px 0px var(--color-texto);
 }
 
+/* ---------- [LOBBY SIP OR HIT] ---------- */
+#siporhit_lobby {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    font-family: var(--fuente-subtitulos-body);
+}
+
+.lobby_box {
+    background-color: var(--color-l-azul);
+    border: 1px solid var(--color-texto);
+    border-radius: calc(var(--radio) + 6px);
+    padding: 1.5rem 1.75rem;
+}
+
+.lobby_titulo {
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 20px;
+    font-weight: var(--weigth-bold);
+    margin-bottom: 1rem;
+}
+
+.lobby_jugadores-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.lobby_crear-jugador {
+    flex: 1;
+    min-width: 0;
+}
+
+.lobby_input-fila {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.15rem;
+}
+
+.lobby_input {
+    width: 175px;
+    max-width: 100%;
+    padding: 0.55rem 0.85rem;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 14px;
+    border: 1.5px solid var(--color-texto);
+    border-radius: 8px;
+    outline: none;
+}
+
+.lobby_btn-add {
+    padding: 0.55rem 1.1rem;
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 13px;
+    font-weight: var(--weigth-bold);
+    border: 1.5px solid var(--color-texto);
+    border-radius: 1000px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform var(--transicion), opacity var(--transicion);
+}
+
+.lobby_btn-add:hover {
+    opacity: 0.9;
+}
+
+.lobby_btn-add:active {
+    transform: scale(0.96);
+}
+
+/* Grid de caritas */
+.lobby_caritas {
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    gap: 0.75rem;
+}
+
+.lobby_carita {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.lobby_carita img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+
+.lobby_carita:hover {
+    transform: scale(1.08);
+}
+
+.lobby_carita.seleccionada {
+    border-color: var(--color-texto);
+    box-shadow: -2px 3px 0px var(--color-texto);
+    transform: scale(1.06);
+}
+
+/* Panel jugadores */
+.lobby_lista-jugadores {
+    width: 205px;
+    height: 295px;
+    flex-shrink: 0;
+    background-color: var(--color-azul);
+    border: 1px solid var(--color-texto);
+    border-radius: var(--radio);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+}
+
+#lista-jugadores {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.lobby_jugador-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.lobby_jugador-info {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.lobby_jugador-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1.5px solid var(--color-texto);
+}
+
+.lobby_jugador-nombre {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-texto);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lobby_jugador-quitar {
+    background: none;
+    border: none;
+    color: var(--color-texto);
+    font-weight: var(--weigth-bold);
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0.55;
+    padding: 0 0.2rem;
+    line-height: 1;
+}
+
+.lobby_jugador-quitar:hover {
+    opacity: 1;
+}
+
+/* Botones de rondas */
+.lobby_rondas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.lobby_ronda {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    background-color: var(--color-azul);
+    color: var(--color-texto);
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 16px;
+    font-weight: var(--weigth-bold);
+    letter-spacing: 0.04em;
+    border: 1px solid var(--color-texto);
+    border-radius: 1000px;
+    cursor: pointer;
+    transition: transform var(--transicion), box-shadow var(--transicion), background-color var(--transicion);
+}
+
+.lobby_ronda:hover {
+    transform: translateY(-1px);
+}
+
+.lobby_ronda.activa {
+    background-color: var(--color-amarillo);
+    box-shadow: -2px 4px 0px var(--color-texto);
+}
 
 /* ----------[MARQUESINAS]---------- */
 .marquesinas_cruzadas {
@@ -405,7 +621,6 @@ b {
         transform: translateX(0);
     }
 }
-
 
 /* ---------- [FOOTER] ---------- */
 .footer {
@@ -850,7 +1065,7 @@ b {
 }
 
 @media (max-width: 900px) {
-    .siporhit {
+    #siporhit {
         padding-top: 2rem;
     }
 
@@ -861,6 +1076,20 @@ b {
 
 /* -- Móvil -- */
 @media (max-width: 680px) {
+    .lobby_box {
+        padding: 1.25rem;
+    }
+
+    .lobby_jugadores-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lobby_lista-jugadores {
+        width: 100%;
+        height: 270px;
+    }
+
     .footer {
         padding: 3rem 1.5rem 2rem;
     }
