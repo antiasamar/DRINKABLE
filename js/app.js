@@ -19,3 +19,15 @@ $(function () {
     });
 });
 
+// [HOME ACORDEON]
+$(function () {
+    $(".home_acordeon-cabecera").on("click", function () {
+        const contenido = $(this).next(".home_acordeon-contenido");
+
+        $(".home_acordeon-contenido").not(contenido).slideUp(250);
+        $(".home_acordeon-cabecera").not(this).removeClass("abierto");
+
+        contenido.slideToggle(250);
+        $(this).toggleClass("abierto");
+    });
+});
