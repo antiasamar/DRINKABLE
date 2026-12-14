@@ -545,7 +545,127 @@ b {
     font-size: var(--tamano-body);
 }
 
+/* ---------- [CREATORS]---------- */
 
+/* titulo creators */
+
+#creators > h2 {
+    font-family: var(--fuente-titulos);
+    font-size: var(--tamano-titulo);
+    margin-bottom: 24px;
+}
+
+/* grid creators */
+
+#creators {
+    width: 100%;
+    max-width: 1400px;
+    margin: 1rem auto 4rem;
+    padding: 2.5rem;
+    box-sizing: border-box;
+}
+
+#creators-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* tarjetas creators  */
+
+.creators-card {
+    padding: 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--color-texto);
+    transition: var(--transicion);
+}
+
+.creators-card:hover {
+    scale: 1.04;
+}
+
+.creators-card > img {
+    width: 70%;
+    height: auto;
+    align-self: center;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+.creators-name > h3 {
+    font-family: var(--fuente-subtitulos-body);
+    font-size: var(--tamano-subtitulo);
+}
+
+.creators-name > p {
+    font-family: var(--fuente-subtitulos-body);
+    font-size: var(--tamano-minitext);
+}
+
+.creators-card > p {
+    font-family: var(--fuente-subtitulos-body);
+    font-size: var(--tamano-body);
+}
+
+/* botón tarjeta creators  */
+
+.creators-card > a {
+    padding: 0.75rem 3rem;
+    color: var(--color-texto);
+    font-family: var(--fuente-subtitulos-body);
+    width: fit-content;
+    font-size: 18px;
+    font-weight: bold;
+    border: 1.5px solid var(--color-texto);
+    border-radius: 999px;
+    box-shadow: var(--sombra-boton);
+    cursor: pointer;
+    transition: transform var(--transicion), box-shadow var(--transicion);
+    align-self: center;
+    margin: 2rem;
+}
+
+.creators-card > a:hover {
+    transform: translate(-1px, 2px);
+    box-shadow: -1px 2px 0px var(--color-texto);
+}
+
+/* colores creators cards  */
+
+#marina-card {
+    background-color: var(--color-l-azul);
+}
+
+#marina-card > a {
+    background-color: var(--color-azul);
+}
+
+#lilia-card {
+    background-color: var(--color-l-verde);
+}
+
+#lilia-card > a {
+    background-color: var(--color-verde);
+}
+
+#lucia-card {
+    background-color: var(--color-l-rosa);
+}
+
+#lucia-card > a {
+    background-color: var(--color-rosa);
+}
+
+#antia-card {
+    background-color: var(--color-l-naranja);
+}
+
+#antia-card > a {
+    background-color: var(--color-naranja);
+}
 
 /* ---------- [SIP OR HIT]---------- */
 
