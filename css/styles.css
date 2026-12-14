@@ -467,6 +467,10 @@ b {
     transform: translateY(2px);
 }
 
+/* ---------- [SEPARADPOR PERSONAJES]---------- */
+
+
+
 /* ---------- [DISCLAIMER]---------- */
 
 #disclaimer {
@@ -543,6 +547,16 @@ b {
 .disclaimer-bottom {
     font-family: var(--fuente-subtitulos-body);
     font-size: var(--tamano-body);
+}
+
+/* ---------- [MARQUESINAS]---------- */
+
+#marquesina-azul {
+    background-color: var(--color-azul);
+}
+
+#marquesina-naranja {
+    background-color: var(--color-naranja);
 }
 
 /* ---------- [CREATORS]---------- */
