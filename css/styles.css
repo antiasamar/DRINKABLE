@@ -1063,6 +1063,17 @@ b {
     box-shadow: -2px 4px 0px var(--color-texto);
 }
 
+/* ---------- [QUIZZY]---------- */
+
+#quizzy-cabecera {
+    background-color: var(--color-l-naranja);
+}
+
+#quizzy_boton {
+    background-color: var(--color-naranja);
+}
+
+
 /* ----------[MARQUESINAS]---------- */
 .marquesinas_cruzadas {
     width: 100%;
