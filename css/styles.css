@@ -942,6 +942,7 @@ b {
     align-items: center;
     justify-content: center;
     transition: transform 0.15s ease, border-color 0.15s ease;
+    border: 1px solid var(--color-texto);
 }
 
 .lobby_carita img {
@@ -1106,6 +1107,8 @@ b {
 #quizzy_lobby > .base_boton {
     background-color: var(--color-naranja);
 }
+
+
 
 /* ----------[MARQUESINAS]---------- */
 .marquesinas_cruzadas {
