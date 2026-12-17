@@ -1105,11 +1105,16 @@ b {
     background-color: var(--color-amarillo); 
 }
 
-#quizzy_lobby > .base_boton {
+#quizzy_lobby > a > .base_boton {
     background-color: var(--color-naranja);
 }
 
+/* ---------- [LOBBY GAME]---------- */
 
+#quizzy-game-cabecera {
+    background-color: var(--color-l-naranja);
+    max-width: 1600px;
+}
 
 /* ----------[MARQUESINAS]---------- */
 .marquesinas_cruzadas {

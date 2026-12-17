@@ -18,7 +18,7 @@ $(function () {
         return $("<textarea>").html(texto).text();
     }
 
-    // Construir la URL de OpenTDB concatenando parámetros con encodeURIComponent
+    // Construir la URL de OpenTDB 
     function construirUrlApi() {
         var url = "https://opentdb.com/api.php?amount=" + encodeURIComponent(rondasElegidas);
 
