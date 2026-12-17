@@ -1313,8 +1313,9 @@ b {
 .qz-estado-msg {
     min-height: 20px;
     margin: 0 0 18px;
-    font-size: 13px;
+    font-size: var(--tamano-minitext);
     font-weight: 700;
+    font-family: var(--fuente-subtitulos-body);
     color: #C43400;
 }
 
