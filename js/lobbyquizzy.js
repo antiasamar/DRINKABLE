@@ -2,6 +2,8 @@
 
 $(function () {
     var maxJugadores = 5;
+    var maxRondas = 10;
+    var maxPreguntasApi = 50;
     var jugadores = [];
     var rondasElegidas = 10;
     var categoriaElegida = "";
@@ -13,14 +15,18 @@ $(function () {
     var $btnStart = $("#btn-start-playing");
     var $avisoApi = $("#aviso-quizzy");
 
-    // Decodificar entidades HTML que devuelve OpenTDB (ej. &quot;, &#039;)
     function decodificarHtml(texto) {
         return $("<textarea>").html(texto).text();
     }
 
-    // Construir la URL de OpenTDB 
+    function calcularPreguntasNecesarias() {
+        var total = rondasElegidas * Math.max(jugadores.length, 1);
+        return Math.min(total, maxPreguntasApi);
+    }
+
     function construirUrlApi() {
-        var url = "https://opentdb.com/api.php?amount=" + encodeURIComponent(rondasElegidas);
+        var totalPreguntas = calcularPreguntasNecesarias();
+        var url = "https://opentdb.com/api.php?amount=" + encodeURIComponent(totalPreguntas);
 
         if (categoriaElegida !== "") {
             url = url + "&category=" + encodeURIComponent(categoriaElegida);
@@ -33,7 +39,6 @@ $(function () {
         return url;
     }
 
-    // Pintar la lista de participantes con la carita seleccionada
     function pintarJugadores() {
         var html = "";
 
@@ -52,7 +57,6 @@ $(function () {
         $listaJugadores.html(html);
     }
 
-    // Pedir preguntas a OpenTDB con fetch y guardar en sessionStorage
     function cargarPreguntasYEntrar(url) {
         $avisoApi.text("Cargando preguntas...");
         $btnStart.prop("disabled", true);
@@ -97,9 +101,7 @@ $(function () {
                 sessionStorage.setItem("siporhit_preguntas", JSON.stringify(preguntasLimpias));
                 $avisoApi.text("");
                 $btnStart.prop("disabled", false);
-
-                // Descomenta esta línea cuando tengas lista la otra página HTML del juego:
-                // window.location.href = "quizzy_game.html";
+                window.location.href = "quizzy_game.html";
             })
             .catch(function () {
                 $avisoApi.text("No se han podido cargar las preguntas.");
@@ -107,13 +109,11 @@ $(function () {
             });
     }
 
-    // Seleccionar carita
     $lobby.find(".lobby_carita").on("click", function () {
         $lobby.find(".lobby_carita").removeClass("seleccionada");
         $(this).addClass("seleccionada");
     });
 
-    // Añadir jugador (máximo 5)
     $("#btn-agregar-jugador").on("click", function () {
         var nombre = $inputNombre.val().trim();
         var $caritaActiva = $lobby.find(".lobby_carita.seleccionada");
@@ -139,7 +139,6 @@ $(function () {
         $inputNombre.val("").focus();
     });
 
-    // Añadir con Enter
     $inputNombre.on("keydown", function (evento) {
         if (evento.key === "Enter") {
             evento.preventDefault();
@@ -147,7 +146,6 @@ $(function () {
         }
     });
 
-    // Quitar jugador
     $listaJugadores.on("click", ".lobby_jugador-quitar", function () {
         var index = $(this).data("index");
         jugadores.splice(index, 1);
@@ -155,14 +153,13 @@ $(function () {
         pintarJugadores();
     });
 
-    // Seleccionar número de rondas
     $("#rondas_quizzy .lobby_ronda").on("click", function () {
         $("#rondas_quizzy .lobby_ronda").removeClass("activa");
         $(this).addClass("activa");
-        rondasElegidas = Number($(this).data("rondas"));
+        var valor = Number($(this).data("rondas"));
+        rondasElegidas = Math.min(Math.max(valor, 1), maxRondas);
     });
 
-    // Seleccionar categoría
     $("#category_quizzy .lobby_ronda").on("click", function () {
         $("#category_quizzy .lobby_ronda").removeClass("activa");
         $(this).addClass("activa");
@@ -170,7 +167,6 @@ $(function () {
         categoriaElegida = cat ? String(cat) : "";
     });
 
-    // Seleccionar dificultad
     $("#dificultad_quizzy .lobby_ronda").on("click", function () {
         $("#dificultad_quizzy .lobby_ronda").removeClass("activa");
         $(this).addClass("activa");
@@ -178,7 +174,6 @@ $(function () {
         dificultadElegida = dif ? String(dif).toLowerCase() : "easy";
     });
 
-    // Botón jugar: guarda configuración y pide preguntas con fetch()
     $btnStart.on("click", function () {
         if (jugadores.length === 0) {
             $avisoApi.text("Añade al menos un participante antes de empezar.");
@@ -191,6 +186,7 @@ $(function () {
             rondas: rondasElegidas,
             categoria: categoriaElegida || null,
             dificultad: dificultadElegida,
+            preguntasNecesarias: calcularPreguntasNecesarias(),
             apiUrl: apiUrl
         };
 

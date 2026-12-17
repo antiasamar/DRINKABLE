@@ -36,13 +36,13 @@
 
 
     <!-- juego -->
-    <section id="quizzy">
+     
+    <!-- <section id="quizzy">
 
-
-        <!-- contenedor-->
+      
         <div class="base_contenedor">
 
-            <!-- tarjeta cabecera -->
+           
             <header class="base_cabecera" id="quizzy-game-cabecera">
                 <img src="media/img/quiz.png" class="base_avatar">
 
@@ -52,9 +52,73 @@
                     <p class="base_subtitulo">Pick your topics, beat the clock.</p>
                 </div>
             </header>
+     
+    </section> -->
 
-           
-    </section>
+    <main class="qz-main">
+        <!-- Cabecera -->
+        <header class="qz-header">
+            <div class="qz-header-left">
+                <img src="media/img/quiz.png" alt="Quizzy" class="qz-header-avatar" id="qz-avatar-juego">
+                <div class="qz-header-textos">
+                    <span class="qz-etiqueta" id="qz-info-partida">UP TO 5 PARTICIPANTS</span>
+                    <h1 class="qz-titulo">QUIZZY</h1>
+                    <p class="qz-subtitulo" id="qz-subtitulo-config">Pick your topics, beat the clock.</p>
+                </div>
+            </div>
+
+            <!-- Círculo de ronda + borde grueso que se deshace en 20s -->
+            <div class="qz-ronda-crono" aria-label="Round and timer">
+                <svg class="qz-crono-svg" viewBox="0 0 120 120">
+                    <circle class="qz-crono-fondo" cx="60" cy="60" r="52"></circle>
+                    <circle class="qz-crono-progreso" id="qz-crono-circulo" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="qz-ronda-texto">
+                    <span id="qz-ronda-contador">1/10</span>
+                    <small id="qz-segundos-texto">20s</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Zona principal -->
+        <div class="qz-grid">
+            <section class="qz-columna-juego" aria-live="polite">
+                <!-- Turno actual -->
+                <div class="qz-turno-bloque">
+                    <p class="qz-turno-etiqueta">IT'S THE TURN OF...</p>
+                    <div class="qz-turno-badge">
+                        <img src="" alt="" id="qz-turno-avatar" class="qz-turno-avatar">
+                        <span id="qz-turno-nombre" class="qz-turno-nombre">Player</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de pregunta -->
+                <article class="qz-tarjeta" id="qz-tarjeta-pregunta">
+                    <span class="qz-categoria-pill" id="qz-categoria">CATEGORY</span>
+                    <h2 class="qz-pregunta" id="qz-pregunta-texto">Cargando preguntas...</h2>
+                    <p class="qz-estado-msg" id="qz-estado-juego"></p>
+
+                    <div class="qz-opciones" id="qz-opciones-grid"></div>
+                </article>
+
+                <!-- Siguiente pregunta -->
+                <div class="qz-acciones">
+                    <button type="button" id="qz-btn-siguiente" class="qz-btn-next" disabled>
+                        NEXT QUESTION 
+                        <img src="media/img/Arrow 1.png" alt="">
+                    </button>
+                </div>
+            </section>
+
+            <!-- Puntuaciones -->
+            <aside class="qz-score" aria-label="Scoreboard">
+                <h2 class="qz-score-titulo">Score</h2>
+                <div class="qz-score-box">
+                    <ul class="qz-score-lista" id="qz-score-lista"></ul>
+                </div>
+            </aside>
+        </div>
+    </main>
 
     <!-- marquesinas -->
     <div class="marquesinas_cruzadas">
@@ -254,6 +318,7 @@
     <script>feather.replace();</script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="js/gamequizzy.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
