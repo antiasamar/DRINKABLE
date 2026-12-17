@@ -2018,6 +2018,9 @@ b {
 #spillit_lobby > a > .base_boton {
     background-color: var(--color-rosa);
 }
+.pagina-spillit .lobby_lista-jugadores {
+    background-color: var(--color-rosa);
+}
 
 /* ----------[MARQUESINAS]---------- */
 .pagina-spillit .marquesina1 {
