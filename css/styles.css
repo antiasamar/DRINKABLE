@@ -684,7 +684,7 @@ b {
 /* ---------- [SIP OR HIT]---------- */
 
 #siporhit, 
-#quizzy {
+#quizzy, #spillit {
     padding: 3rem 1.5rem;
     position: relative;
     display: flex;
@@ -1969,6 +1969,65 @@ b {
     bottom: calc(100% - 40px);
     left: 62%;
 }
+/* ----------------------------------------------------------------------------------------------------------- */
+/* ---------- [SPILL IT] ---------- */
+
+
+#spillit-cabecera {
+    background-color: var(--color-l-rosa);
+}
+
+#spillit-cabecera .base_avatar {
+    background-color: var(--color-rosa);
+}
+#spillit_boton {
+    background-color: var(--color-rosa);
+}
+
+
+/* ---------- [LOBBY SPILL IT] ---------- */
+
+#cabecera-spillit {
+    background-color: var(--color-l-rosa);
+}
+
+#spillit_lobby {
+     width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    font-family: var(--fuente-subtitulos-body);
+}
+
+#spillit_lobby > .lobby_box {
+    background-color: var(--color-l-rosa);
+}
+
+#spilltit_lobby > .lobby_box > .lobby_jugadores-grid > aside.lobby_lista-jugadores {
+    background-color: var(--color-rosa);
+}
+
+#spillit_lobby > .lobby_box > .lobby_rondas > .lobby_ronda {
+    background-color: var(--color-rosa);
+}
+
+#spillit_lobby > .lobby_box > .lobby_rondas > .lobby_ronda.activa {
+    background-color: var(--color-amarillo); 
+}
+
+#spillit_lobby > a > .base_boton {
+    background-color: var(--color-rosa);
+}
+
+/* ----------[MARQUESINAS]---------- */
+.pagina-spillit .marquesina1 {
+    background-color: var(--color-azul);
+}
+
+.pagina-spillit .marquesina2 {
+    background-color: var(--color-verde);
+}
+
 
 /* ---------- [MEDIAQUERYS] --------- */
 
