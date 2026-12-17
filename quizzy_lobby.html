@@ -36,7 +36,7 @@
 
 
     <!-- juego -->
-    <section id="siporhit">
+    <section id="quizzy">
 
         <!-- botón volver -->
         <a href="quizzy.html" class="base_volver">
@@ -51,7 +51,7 @@
                 <img src="media/img/quiz.png" class="base_avatar" alt="Sip or Hit">
 
                 <div class="base_cabecera-info">
-                    <span class="base_etiqueta">UP TO 6 PARTICIPANTS</span>
+                    <span class="base_etiqueta">UP TO 5 PARTICIPANTS</span>
                     <h1 class="base_titulo">QUIZZY</h1>
                     <p class="base_subtitulo">Pick your topics, beat the clock.</p>
                 </div>
@@ -61,7 +61,7 @@
             <div id="quizzy_lobby">
 
                 <!-- añadir jugador -->
-                <div class="lobby_box">
+                <div class="lobby_box" id="lobby_quizzy">
                     <div class="lobby_jugadores-grid">
                         <div class="lobby_crear-jugador">
                             <h2 class="lobby_titulo">1. Add a player</h2>
@@ -73,42 +73,42 @@
 
                             <!-- caritas -->
                             <div class="lobby_caritas" role="group">
-                                <button type="button" class="lobby_carita seleccionada" data-img="media/img/caritas/naranja-1.png" aria-label="Carita naranja 1">
+                                <button type="button" class="lobby_carita seleccionada" data-img="media/img/caritas/NARANJA1.png" aria-label="Carita naranja 1">
                                     <img src="media/img/caritas/NARANJA1.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/azul-1.png" aria-label="Carita azul 1">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/VERDE1.png" aria-label="Carita azul 1">
                                     <img src="media/img/caritas/VERDE1.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/verde-1.png" aria-label="Carita verde 1">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/AZUL1.png" aria-label="carita verde 1">
                                     <img src="media/img/caritas/AZUL1.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/rosa-1.png" aria-label="Carita rosa 1">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/AMARILLO1.png" aria-label="Carita rosa 1">
                                     <img src="media/img/caritas/AMARILLO1.png" alt="">
                                 </button>
 
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/verde-2.png" aria-label="Carita verde 2">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/ROSA1.png" aria-label="Carita verde 2">
                                     <img src="media/img/caritas/ROSA1.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/rosa-2.png" aria-label="Carita rosa 2">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/AMARILLO2.png" aria-label="Carita rosa 2">
                                     <img src="media/img/caritas/AMARILLO2.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/naranja-2.png" aria-label="Carita naranja 2">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/VERDE2.png" aria-label="Carita naranja 2">
                                     <img src="media/img/caritas/VERDE2.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/azul-2.png" aria-label="Carita azul 2">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/AZUL2.png" aria-label="Carita azul 2">
                                     <img src="media/img/caritas/AZUL2.png" alt="">
                                 </button>
 
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/amarillo-1.png" aria-label="Carita amarilla 1">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/AMARILLO 4.png" aria-label="Carita amarilla 1">
                                     <img src="media/img/caritas/AMARILLO 4.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/amarillo-2.png" aria-label="Carita amarilla 2">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/NARANJA2.png" aria-label="Carita amarilla 2">
                                     <img src="media/img/caritas/NARANJA2.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/amarillo-3.png" aria-label="Carita amarilla 3">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/ROSA2.png" aria-label="Carita amarilla 3">
                                     <img src="media/img/caritas/ROSA2.png" alt="">
                                 </button>
-                                <button type="button" class="lobby_carita" data-img="media/img/caritas/amarillo-4.png" aria-label="Carita amarilla 4">
+                                <button type="button" class="lobby_carita" data-img="media/img/caritas/AMARILLO 3.png" aria-label="Carita amarilla 4">
                                     <img src="media/img/caritas/AMARILLO 3.png" alt="">
                                 </button>
                             </div>
@@ -121,40 +121,38 @@
                     </div>
                 </div>
 
-                <!-- rondas -->
-                <div class="lobby_box">
+               <!-- rondas -->
+                <div class="lobby_box" id="rondas_quizzy">
                     <h2 class="lobby_titulo">2. Choose the number of rounds</h2>
 
                     <div class="lobby_rondas">
                         <button type="button" class="lobby_ronda" data-rondas="5">5 ROUNDS</button>
                         <button type="button" class="lobby_ronda activa" data-rondas="10">10 ROUNDS</button>
-                        <button type="button" class="lobby_ronda" data-rondas="15">15 ROUNDS</button>
-                        <button type="button" class="lobby_ronda" data-rondas="20">20 ROUNDS</button>
                     </div>
                 </div>
 
-                <!-- categorías  -->
-                 <div class="lobby_box">
+                <!-- categorías -->
+                <div class="lobby_box" id="category_quizzy">
                     <h2 class="lobby_titulo">3. Choose category</h2>
 
                     <div class="lobby_rondas lobby_categorias">
-                        <button type="button" class="lobby_ronda activa" data-rondas="5">RANDOM</button>
-                        <button type="button" class="lobby_ronda" data-rondas="10">GEOGRAPHY</button>
-                        <button type="button" class="lobby_ronda" data-rondas="15">HISTORY</button>
-                        <button type="button" class="lobby_ronda" data-rondas="20">SCIENCE</button>
-                        <button type="button" class="lobby_ronda" data-rondas="20">ENTERTAIMENT</button>
-                        <button type="button" class="lobby_ronda" data-rondas="20">ART</button>
+                        <button type="button" class="lobby_ronda activa" data-categoria="">RANDOM</button>
+                        <button type="button" class="lobby_ronda" data-categoria="22">GEOGRAPHY</button>
+                        <button type="button" class="lobby_ronda" data-categoria="23">HISTORY</button>
+                        <button type="button" class="lobby_ronda" data-categoria="17">SCIENCE</button>
+                        <button type="button" class="lobby_ronda" data-categoria="11">ENTERTAINMENT</button>
+                        <button type="button" class="lobby_ronda" data-categoria="25">ART</button>
                     </div>
                 </div>
 
-                <!-- dificultad  -->
-                 <div class="lobby_box">
-                    <h2 class="lobby_titulo">2. Choose the number of rounds</h2>
+                <!-- dificultad -->
+                <div class="lobby_box" id="dificultad_quizzy">
+                    <h2 class="lobby_titulo">4. Choose difficulty</h2>
 
                     <div class="lobby_rondas lobby_dificultad">
-                        <button type="button" class="lobby_ronda activa" data-rondas="5">EASY</button>
-                        <button type="button" class="lobby_ronda" data-rondas="10">MEDIUM</button>
-                        <button type="button" class="lobby_ronda" data-rondas="15">HARD</button>
+                        <button type="button" class="lobby_ronda activa" data-dificultad="easy">EASY</button>
+                        <button type="button" class="lobby_ronda" data-dificultad="medium">MEDIUM</button>
+                        <button type="button" class="lobby_ronda" data-dificultad="hard">HARD</button>
                     </div>
                 </div>
 
@@ -358,7 +356,7 @@
     <script>feather.replace();</script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-    <script src="../js/lobby.js"></script>
+    <script src="js/lobbyquizzy.js"></script>
     <script src="../js/app.js"></script>
 </body>
 </html>

@@ -683,7 +683,8 @@ b {
 
 /* ---------- [SIP OR HIT]---------- */
 
-#siporhit {
+#siporhit, 
+#quizzy {
     padding: 3rem 1.5rem;
     position: relative;
     display: flex;
