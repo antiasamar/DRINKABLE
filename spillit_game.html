@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPILL IT - Lobby</title>
+    <title>SPILL IT - Game</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
@@ -12,12 +12,11 @@
 </head>
 <body class="pagina-spillit">
 
-    <!-- menu -->
+    <!-- Menú -->
     <header class="cabecera">
         <div class="cabecera__barra">
             <a href="index.html" class="logo"><p>DRINKABLE</p></a>
 
-            <!-- Solo se ve en móvil -->
             <button type="button" class="menu-btn" aria-label="Abrir menú">
                 <span></span>
                 <span></span>
@@ -25,7 +24,6 @@
             </button>
         </div>
 
-        <!-- En móvil está oculto hasta pulsar el botón -->
         <nav class="menu">
             <a href="quizzy.html">QUIZZY</a>
             <a href="siporhit.html">SIP OR HIT</a>
@@ -35,10 +33,10 @@
     </header>
 
     <main class="si-main">
-        <!-- Cabecera -->
+        <!-- Cabecera del juego -->
         <header class="si-header">
             <div class="si-header-left">
-                <img src="media/img/spill.png" alt="Spillit" class="si-header-avatar" id="si-avatar-juego">
+                <img src="media/img/spill.png" alt="Spill It" class="si-header-avatar" id="si-avatar-juego">
                 <div class="si-header-textos">
                     <span class="si-etiqueta" id="si-info-partida">UP TO 6 PARTICIPANTS</span>
                     <h1 class="si-titulo">SPILL IT</h1>
@@ -46,159 +44,92 @@
                 </div>
             </div>
 
-            <!-- Círculo de ronda + borde grueso que se deshace en 20s -->
+            <!-- Reloj y ronda -->
             <div class="si-ronda-crono" aria-label="Round and timer">
-    <svg class="si-crono-svg" viewBox="0 0 120 120">
-        <circle class="si-crono-fondo" cx="60" cy="60" r="52"></circle>
-        <circle class="si-crono-progreso" id="si-crono-circulo" cx="60" cy="60" r="52"></circle>
-    </svg>
-    <div class="si-ronda-texto">
-        <span id="si-ronda-contador">1/10</span>
-        <small id="si-segundos-texto">20s</small>
-    </div>
-</div>
+                <svg class="si-crono-svg" viewBox="0 0 120 120">
+                    <circle class="si-crono-fondo" cx="60" cy="60" r="52"></circle>
+                    <circle class="si-crono-progreso" id="si-crono-circulo" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="si-ronda-texto">
+                    <span id="si-ronda-contador">1/10</span>
+                    <small id="si-segundos-texto">20s</small>
+                </div>
+            </div>
         </header>
 
-        <!-- ZONA PRINCIPAL SPILL IT -->
+        <!-- Zona principal -->
         <div class="si-grid">
 
-            <!-- COLUMNA IZQUIERDA: JUEGO -->
+            <!-- Columna izquierda: juego -->
             <section class="si-columna-juego" aria-live="polite">
 
-                <!-- JUGADOR ACTUAL -->
+                <!-- Jugador actual -->
                 <div class="si-turno-bloque">
                     <p class="si-turno-etiqueta">IT'S THE TURN OF...</p>
-
                     <div class="si-turno-badge">
-                        <img
-                            src=""
-                            alt=""
-                            id="si-turno-avatar"
-                            class="si-turno-avatar"
-                        >
-                        <span id="si-turno-nombre" class="si-turno-nombre">
-                            Player
-                        </span>
+                        <img src="" alt="" id="si-turno-avatar" class="si-turno-avatar">
+                        <span id="si-turno-nombre" class="si-turno-nombre">Player</span>
                     </div>
                 </div>
 
-                <!-- TABLERO: permite que la tarjeta elegida se gire y ocupe el hueco de las dos -->
+                <!-- Tablero -->
                 <div class="si-tablero" id="si-tablero">
 
-                    <!-- ELECCIÓN TRUTH OR DARE -->
+                    <!-- Elección Truth or Dare -->
                     <div class="si-eleccion" id="si-eleccion">
-
-                        <button
-                            type="button"
-                            class="si-tarjeta-eleccion"
-                            id="si-btn-truth"
-                        >
+                        <button type="button" class="si-tarjeta-eleccion" id="si-btn-truth">
                             <div class="si-tarjeta-texto">
                                 <h2>TRUTH</h2>
                                 <p>Take a risk and say<br>the truth</p>
                             </div>
-
-                            <img
-                                src="media/img/truth or dare/truth.png"
-                                alt="Truth"
-                                class="si-imagen-tarjeta"
-                            >
+                            <img src="media/img/truth or dare/truth.png" alt="Truth" class="si-imagen-tarjeta">
                         </button>
 
-                        <button
-                            type="button"
-                            class="si-tarjeta-eleccion"
-                            id="si-btn-dare"
-                        >
+                        <button type="button" class="si-tarjeta-eleccion" id="si-btn-dare">
                             <div class="si-tarjeta-texto">
                                 <h2>DARE</h2>
                                 <p>Take a risk and do<br>the challenge</p>
                             </div>
-
-                            <img
-                                src="media/img/truth or dare/dare.png"
-                                alt="Dare"
-                                class="si-imagen-tarjeta"
-                            >
+                            <img src="media/img/truth or dare/dare.png" alt="Dare" class="si-imagen-tarjeta">
                         </button>
-
                     </div>
 
-                    <!-- TARJETA CON PREGUNTA O RETO (cara trasera que ocupa todo el ancho) -->
-                    <div
-                        class="si-pregunta-contenedor"
-                        id="si-pregunta-contenedor"
-                    >
-                        <div
-                            class="si-pregunta-tarjeta"
-                            id="si-pregunta-tarjeta"
-                        >
-                            <div
-                                class="si-pregunta-etiqueta"
-                                id="si-pregunta-etiqueta"
-                            >
-                                TRUTH
-                            </div>
-
-                            <p
-                                class="si-pregunta-texto"
-                                id="si-pregunta-texto"
-                            >
-                                Your question will appear here.
-                            </p>
+                    <!-- Tarjeta con pregunta o reto -->
+                    <div class="si-pregunta-contenedor" id="si-pregunta-contenedor">
+                        <div class="si-pregunta-tarjeta" id="si-pregunta-tarjeta">
+                            <div class="si-pregunta-etiqueta" id="si-pregunta-etiqueta">TRUTH</div>
+                            <p class="si-pregunta-texto" id="si-pregunta-texto">Your question will appear here.</p>
 
                             <div class="si-pregunta-respuestas">
-                                <button
-                                    type="button"
-                                    class="si-btn-respuesta si-btn-right"
-                                    id="si-btn-right"
-                                >
-                                    RIGHT
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="si-btn-respuesta si-btn-wrong"
-                                    id="si-btn-wrong"
-                                >
-                                    WRONG
-                                </button>
+                                <button type="button" class="si-btn-respuesta si-btn-right" id="si-btn-right">RIGHT</button>
+                                <button type="button" class="si-btn-respuesta si-btn-wrong" id="si-btn-wrong">WRONG</button>
                             </div>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- SIGUIENTE TURNO -->
-                <button
-                    type="button"
-                    class="si-btn-next-turn"
-                    id="si-btn-next-turn"
-                >
+                <!-- Siguiente turno -->
+                <button type="button" class="si-btn-next-turn" id="si-btn-next-turn">
                     <span>NEXT TURN</span>
                     <span class="si-flecha-next">⟶</span>
                 </button>
 
             </section>
 
-            <!-- COLUMNA DERECHA: SCORE -->
+            <!-- Columna derecha: score -->
             <aside class="si-score" aria-label="Scoreboard">
                 <h2 class="si-score-titulo">Score</h2>
-
                 <div class="si-score-box">
-                    <ul
-                        class="si-score-lista"
-                        id="si-score-lista"
-                    ></ul>
+                    <ul class="si-score-lista" id="si-score-lista"></ul>
                 </div>
             </aside>
 
         </div>
     </main>
 
-    <!-- marquesinas -->
+    <!-- Marquesinas -->
     <div class="marquesinas_cruzadas">
-        <!-- marquesina1 -->
         <div class="marquesina1">
             <div class="marquesina1-track">
                 <div class="marquesina1-grupo">
@@ -251,7 +182,6 @@
             </div>
         </div>
 
-        <!-- marquesina2 -->
         <div class="marquesina2">
             <div class="marquesina2-track">
                 <div class="marquesina2-grupo">
@@ -281,7 +211,7 @@
                     <span class="marquesina2-separador">•</span>
                 </div>
 
-                <div class="marquesina2-grupo">
+                <div class="marquesina2-grupo" aria-hidden="true">
                     <span class="marquesina2-item">LESS TALKING</span>
                     <span class="marquesina2-separador">•</span>
                     <span class="marquesina2-item">MORE PLAYING</span>
@@ -311,9 +241,8 @@
         </div>
     </div>
 
-    <!-- footer -->
+    <!-- Footer -->
     <footer class="footer">
-        <!-- personajes -->
         <div class="footer_personajes">
             <div class="footer_personaje footer_personaje--azulin" data-tooltip="Drag me">
                 <span class="footer_personaje-anim">
@@ -342,7 +271,6 @@
             </div>
         </div>
 
-        <!-- contenido -->
         <div class="footer_contenedor">
             <h2 class="footer_logo">DRINKABLE</h2>
 
@@ -372,10 +300,8 @@
             </div>
         </div>
 
-        <!-- legal -->
         <div class="footer_bottom">
             <span class="footer_copy">© Drinkable 2026</span>
-
             <div class="footer_legales">
                 <a href="#">Terms and Conditions</a>
                 <a href="#">Privacy Policy</a>
@@ -384,7 +310,7 @@
         </div>
     </footer>
 
-    <!-- js -->
+    <!-- JS -->
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
     <script>feather.replace();</script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

@@ -79,9 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
         elCronoCirculo.style.strokeDasharray = CIRCUNFERENCIA;
     }
 
-    if (elInfoPartida) {
-        elInfoPartida.textContent = `${jugadores.length} PARTICIPANTS · ${totalRondas} ROUNDS`;
-    }
+   
 
     function renderScore() {
         if (!elScoreLista) return;
@@ -97,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <img src="${jugador.avatar}" alt="${jugador.nombre}" class="si-score-avatar">
                     <span>${jugador.nombre}</span>
                 </div>
-                <span class="si-score-puntos">${jugador.puntos}${icono}</span>
+                <span class="si-score-puntos">${jugador.puntos}</span>
             `;
             elScoreLista.appendChild(li);
         });
