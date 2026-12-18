@@ -14,8 +14,14 @@ $(function () {
 
     var jugadoresGuardados = JSON.parse(sessionStorage.getItem("siporhit_jugadores")) || [];
     var configGuardada = JSON.parse(sessionStorage.getItem("siporhit_quiz_config")) || {};
-    var rondasGuardadas = Number(configGuardada.rondas || sessionStorage.getItem("siporhit_rondas") || 10);
+    var rondasGuardadas = Number(
+        sessionStorage.getItem("siporhit_rondas_objetivo") ||
+        configGuardada.rondas ||
+        sessionStorage.getItem("siporhit_rondas") ||
+        10
+    );
     var preguntasGuardadas = JSON.parse(sessionStorage.getItem("siporhit_preguntas")) || [];
+    var urlPreguntasGuardadas = sessionStorage.getItem("siporhit_preguntas_url") || "";
 
     var jugadores = [];
     var preguntas = [];
@@ -237,7 +243,11 @@ $(function () {
     }
 
     function pintarTurnoActual() {
-        if (rondaActual >= totalRondas || indicePreguntaGlobal >= preguntas.length) {
+        if (
+            rondaActual >= totalRondas ||
+            indicePreguntaGlobal < 0 ||
+            indicePreguntaGlobal >= preguntas.length
+        ) {
             mostrarResumenFinal();
             return;
         }
@@ -274,6 +284,9 @@ $(function () {
 
     function mostrarResumenFinal() {
         detenerCrono();
+        sessionStorage.removeItem("siporhit_preguntas");
+        sessionStorage.removeItem("siporhit_preguntas_url");
+        sessionStorage.removeItem("siporhit_rondas_objetivo");
         $estadoJuego.text("");
         $categoria.text("GAME OVER");
         $preguntaTexto.text("Final scores");
@@ -285,15 +298,14 @@ $(function () {
 
     function prepararPreguntasDesdeLista(listaFuente) {
         var necesarias = calcularTotalPreguntasNecesarias();
-        var disponibles = Math.min(listaFuente.length, necesarias);
-        var rondasCompletasPosibles = Math.floor(disponibles / jugadores.length);
+        preguntas = listaFuente.slice(0, necesarias);
 
-        if (rondasCompletasPosibles < 1 && disponibles > 0) {
-            totalRondas = 1;
-            preguntas = listaFuente.slice(0, disponibles);
-        } else {
-            totalRondas = Math.min(totalRondas, Math.max(rondasCompletasPosibles, 1));
-            preguntas = listaFuente.slice(0, totalRondas * jugadores.length);
+        // Si por alguna razón extrema hay menos preguntas que totalRondas * jugadores,
+        // recicla sin reiniciar a 0 en medio del turno de forma silenciosa
+        if (preguntas.length < necesarias && listaFuente.length > 0) {
+            while (preguntas.length < necesarias) {
+                preguntas.push(listaFuente[preguntas.length % listaFuente.length]);
+            }
         }
 
         rondaActual = 0;
@@ -309,12 +321,19 @@ $(function () {
 
         fetch(urlPeticion)
             .then(function (respuesta) {
+                if (!respuesta.ok) {
+                    throw new Error("HTTP " + respuesta.status);
+                }
                 return respuesta.json();
             })
             .then(function (datos) {
-                console.log(datos);
+                if (datos && datos.response_code === 5) {
+                    $estadoJuego.text("Límite de peticiones de la API. Espera unos segundos.");
+                    $preguntaTexto.text("No se pudieron cargar preguntas nuevas.");
+                    return;
+                }
 
-                if (!datos.results || datos.results.length === 0) {
+                if (!datos || !datos.results || datos.results.length === 0) {
                     $estadoJuego.text("No hay preguntas disponibles para esa configuración.");
                     $preguntaTexto.text("Vuelve al lobby y prueba otra categoría o dificultad.");
                     return;
@@ -337,6 +356,7 @@ $(function () {
                 }
 
                 sessionStorage.setItem("siporhit_preguntas", JSON.stringify(limpias));
+                sessionStorage.setItem("siporhit_preguntas_url", urlPeticion);
                 prepararPreguntasDesdeLista(limpias);
             })
             .catch(function () {
@@ -347,6 +367,9 @@ $(function () {
 
     $opcionesGrid.on("click", ".qz-opcion-btn", function () {
         if ($(this).attr("id") === "qz-volver-lobby") {
+            sessionStorage.removeItem("siporhit_preguntas");
+            sessionStorage.removeItem("siporhit_preguntas_url");
+            sessionStorage.removeItem("siporhit_rondas_objetivo");
             window.location.href = "quizzy_lobby.html";
             return;
         }
@@ -373,12 +396,26 @@ $(function () {
         }
     });
 
+    $(window).on("pagehide", function () {
+        detenerCrono();
+    });
+
+    $(window).on("pageshow", function (evento) {
+        if (evento.originalEvent && evento.originalEvent.persisted) {
+            detenerCrono();
+        }
+    });
+
     inicializarJugadores();
     pintarScoreboard();
 
-    if (preguntasGuardadas.length >= calcularTotalPreguntasNecesarias() && preguntasGuardadas.length > 0) {
+    var urlEsperada = construirUrlDesdeConfig();
+    if (preguntasGuardadas.length > 0 && urlPreguntasGuardadas === urlEsperada) {
         prepararPreguntasDesdeLista(preguntasGuardadas);
     } else {
+        sessionStorage.removeItem("siporhit_preguntas");
+        sessionStorage.removeItem("siporhit_preguntas_url");
         cargarPreguntasConFetch();
     }
 });
+
