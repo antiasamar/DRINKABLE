@@ -30,6 +30,7 @@ $(function () {
     var turnoDentroDeRonda = 0;
     var indicePreguntaGlobal = 0;
     var preguntaRespondida = false;
+    var partidaFinalizada = false;
     var tiempoRestante = duracionCrono;
     var intervaloCrono = null;
 
@@ -196,8 +197,45 @@ $(function () {
         }, paso * 1000);
     }
 
+    function esUltimaPregunta() {
+        return (
+            rondaActual >= totalRondas - 1 &&
+            turnoDentroDeRonda >= jugadores.length - 1
+        ) || (indicePreguntaGlobal >= preguntas.length - 1);
+    }
+
+    function limpiarEstadoPartida() {
+        sessionStorage.removeItem("siporhit_preguntas");
+        sessionStorage.removeItem("siporhit_preguntas_url");
+        sessionStorage.removeItem("siporhit_rondas_objetivo");
+    }
+
+    function abrirModalFinJuego() {
+        if (partidaFinalizada) {
+            return;
+        }
+        partidaFinalizada = true;
+        detenerCrono();
+        limpiarEstadoPartida();
+
+        $estadoJuego.text("");
+        $categoria.text("GAME OVER");
+        $preguntaTexto.text("Final scores");
+        $opcionesGrid.html(
+            "<button type='button' class='qz-opcion-btn correcta' id='qz-abrir-podio-manual'>VIEW PODIUM</button>"
+        );
+        $btnSiguiente.prop("disabled", true).text("FINISHED");
+
+        if (window.DrinkableModales && typeof window.DrinkableModales.abrirPodio === "function") {
+            window.DrinkableModales.abrirPodio(jugadores, {
+                guardarMemoria: true,
+                sumarAlHistorico: true
+            });
+        }
+    }
+
     function tiempoAgotado() {
-        if (preguntaRespondida) {
+        if (preguntaRespondida || partidaFinalizada) {
             return;
         }
         preguntaRespondida = true;
@@ -210,11 +248,16 @@ $(function () {
         });
 
         $estadoJuego.text("Time is up! +0 points.");
-        $btnSiguiente.prop("disabled", false);
+
+        if (esUltimaPregunta()) {
+            setTimeout(abrirModalFinJuego, 700);
+        } else {
+            $btnSiguiente.prop("disabled", false);
+        }
     }
 
     function manejarRespuesta($botonPulsado) {
-        if (preguntaRespondida) {
+        if (preguntaRespondida || partidaFinalizada) {
             return;
         }
         preguntaRespondida = true;
@@ -239,10 +282,18 @@ $(function () {
         }
 
         pintarScoreboard();
-        $btnSiguiente.prop("disabled", false);
+
+        if (esUltimaPregunta()) {
+            setTimeout(abrirModalFinJuego, 700);
+        } else {
+            $btnSiguiente.prop("disabled", false);
+        }
     }
 
     function pintarTurnoActual() {
+        if (partidaFinalizada) {
+            return;
+        }
         if (
             rondaActual >= totalRondas ||
             indicePreguntaGlobal < 0 ||
@@ -283,17 +334,7 @@ $(function () {
     }
 
     function mostrarResumenFinal() {
-        detenerCrono();
-        sessionStorage.removeItem("siporhit_preguntas");
-        sessionStorage.removeItem("siporhit_preguntas_url");
-        sessionStorage.removeItem("siporhit_rondas_objetivo");
-        $estadoJuego.text("");
-        $categoria.text("GAME OVER");
-        $preguntaTexto.text("Final scores");
-        $opcionesGrid.html(
-            "<button type='button' class='qz-opcion-btn correcta' id='qz-volver-lobby'>PLAY AGAIN</button>"
-        );
-        $btnSiguiente.prop("disabled", true).text("FINISHED");
+        abrirModalFinJuego();
     }
 
     function prepararPreguntasDesdeLista(listaFuente) {
@@ -311,6 +352,7 @@ $(function () {
         rondaActual = 0;
         turnoDentroDeRonda = 0;
         indicePreguntaGlobal = 0;
+        partidaFinalizada = false;
         pintarTurnoActual();
     }
 
@@ -366,18 +408,19 @@ $(function () {
     }
 
     $opcionesGrid.on("click", ".qz-opcion-btn", function () {
-        if ($(this).attr("id") === "qz-volver-lobby") {
-            sessionStorage.removeItem("siporhit_preguntas");
-            sessionStorage.removeItem("siporhit_preguntas_url");
-            sessionStorage.removeItem("siporhit_rondas_objetivo");
-            window.location.href = "quizzy_lobby.html";
+        if ($(this).attr("id") === "qz-abrir-podio-manual") {
+            if (window.DrinkableModales && typeof window.DrinkableModales.abrirPodio === "function") {
+                window.DrinkableModales.abrirPodio(jugadores, {
+                    guardarMemoria: false
+                });
+            }
             return;
         }
         manejarRespuesta($(this));
     });
 
     $btnSiguiente.on("click", function () {
-        if ($(this).prop("disabled")) {
+        if ($(this).prop("disabled") || partidaFinalizada) {
             return;
         }
 
@@ -418,4 +461,3 @@ $(function () {
         cargarPreguntasConFetch();
     }
 });
-
