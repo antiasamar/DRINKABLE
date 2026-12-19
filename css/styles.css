@@ -2370,40 +2370,6 @@ b {
     opacity: 0.45;
 }
 
-.si-btn-next-turn {
-    display: none;
-    margin: 1.5rem auto 0;
-    padding: 0.9rem 2.2rem;
-    min-width: 300px;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
-    border-radius: 999px;
-    border: 1.5px solid var(--color-texto);
-    background-color: var(--color-rosa);
-    color: var(--color-texto);
-    font-family: var(--fuente-subtitulos-body);
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    box-shadow: -4px 5px 0 var(--color-texto);
-    cursor: pointer;
-    transition: transform var(--transicion), box-shadow var(--transicion);
-}
-
-.si-btn-next-turn.visible {
-    display: inline-flex;
-}
-
-.si-btn-next-turn:hover {
-    transform: translateY(-2px);
-}
-
-.si-btn-next-turn:active {
-    transform: translate(-2px, 2px);
-    box-shadow: -2px 2px 0 var(--color-texto);
-}
 
 /* Score */
 .si-score {
@@ -2479,6 +2445,69 @@ b {
 .si-pregunta-tarjeta,
 .si-score-box {
     box-shadow: none;
+}
+
+/* Botón Next Question */
+.si-acciones {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.si-btn-next {
+    background-color: var(--color-rosa);
+    color: var(--color-texto);
+    border: 1.5px solid var(--color-texto);
+    border-radius: 999px;
+    padding: 14px 34px;
+    font-family: "Sora", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    box-shadow: 0 5px 0 var(--color-texto);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.si-btn-next:hover:not(:disabled) {
+    transform: translate(-1px, 2px);
+    box-shadow: -1px 2px 0px var(--color-texto);
+}
+
+.si-btn-next:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--color-texto);
+}
+
+.si-btn-next:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: 0 2px 0 var(--color-texto);
+}
+
+.si-score-derecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.si-score-medalla {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.si-score-medalla-img {
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+    display: block;
 }
 
 /* ----------------------------------------------------------------------------------------------------------- */
