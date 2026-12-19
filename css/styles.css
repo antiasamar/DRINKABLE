@@ -1162,12 +1162,6 @@ b {
     background-color: var(--color-naranja);
 }
 
-@media (max-width: 768px) {
-    .qz-header-avatar {
-        display: none;
-    }
-}
-
 .qz-etiqueta {
     font-family: var(--fuente-subtitulos-body);
     color: var(--color-texto);
@@ -1480,20 +1474,6 @@ b {
     font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 860px) {
-    .qz-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .qz-score-box {
-        margin-top: 0;
-    }
-
-    .qz-opciones {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* medallas  */
 
 .qz-score-derecha {
@@ -1519,7 +1499,106 @@ b {
     display: block;
 }
 
+/* responsive quizzy  */
+
+
+@media (max-width: 860px) {
+
+    .qz-main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .qz-grid {
+        grid-template-columns: 1fr;
+        align-self: center;
+    }
+
+    .qz-grid > .qz-columna-juego {
+        max-width: 90vw;
+        justify-content: center;
+    }
+
+    .qz-score-box {
+        margin-top: 0;
+    }
+
+    .qz-opciones {
+        grid-template-columns: 1fr;
+    }
+
+    aside.qz-score {
+        padding-top: 0.5rem;
+    }
+}
+
+@media (max-width: 768px){
+
+    .qz-header {
+        padding: 1rem;
+    }
+
+    .qz-titulo {
+        font-size: 3rem;
+    }
+
+    .qz-etiqueta {
+        font-size: var(--tamano-minitext);
+    }
+
+    .qz-subtitulo {
+        font-size: var(--tamano-minitext);
+    }
+
+    .qz-ronda-crono {
+        max-width: 120px;
+    }
+
+    .qz-ronda-contador {
+        font-size: 1.5rem;
+    }
+
+    .qz-grid > .qz-columna-juego {
+        max-width: 90vw;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .qz-tarjeta {
+        padding: 1rem;
+    }
+
+    #qz-btn-siguiente > img {
+        display: none;
+    }
+
+    .qz-categoria-pill {
+        font-size: var(--tamano-minitext);
+    }
+
+    .qz-pregunta {
+        font-size: var(--tamano-body);
+    }
+
+    .qz-opciones {
+        font-size: var(--tamano-body);
+    }
+
+}
+
+@media (max-width: 480px) {
+    .qz-header-avatar {
+        display: none;
+    }
+}
+
+
+
+
 /* ----------[MODALES FIN DE JUEGO]---------- */
+
+
 
 
 /* ----------[MARQUESINAS]---------- */
@@ -2151,9 +2230,7 @@ b {
     }
 }
 
-/* =========================================
-   MODALES FIN DE JUEGO (PODIO + SELECTOR)
-   ========================================= */
+/* ---------- [MODALES FIN DE JUEGO] --------- */
 
 html.qz-modal-abierta,
 body.qz-modal-abierta {
@@ -2614,4 +2691,22 @@ body.qz-modal-abierta {
         gap: 14px;
         font-size: 16px;
     }
+
+    .qz-modal-cabecera {
+        margin-bottom: 1rem;
+    }
+
+    .qz-modal-cabecera > h2 {
+        display: none;
+    }
+
+    .qz-podio-escenario {
+        display: none;
+    }
+
+    .qz-ranking-final-titulo {
+        text-align: center;
+    }
+
+    
 }
