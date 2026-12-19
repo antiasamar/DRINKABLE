@@ -2603,6 +2603,10 @@ body.qz-modal-abierta {
     background: var(--color-l-naranja);
 }
 
+#podio_soh .qz-modal--podio {
+    background: var(--color-l-azul);
+}
+
 .qz-modal--juegos {
     max-width: 640px;
     background: var(--color-l-amarillo);
@@ -2643,6 +2647,11 @@ body.qz-modal-abierta {
 
 .qz-badge-naranja {
     background: var(--color-naranja);
+    color: var(--color-texto);
+}
+
+#podio_soh .qz-badge-naranja {
+    background: var(--color-azul);
     color: var(--color-texto);
 }
 
@@ -2709,6 +2718,10 @@ body.qz-modal-abierta {
     white-space: nowrap;
 }
 
+#podio_soh .qz-podio-nombre {
+    background: var(--color-l-azul);
+}
+
 .qz-podio-nombre > span {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2736,6 +2749,10 @@ body.qz-modal-abierta {
     gap: 8px;
 }
 
+#podio_soh .qz-podio-escalon {
+    background: var(--color-azul);
+    color: var(--color-l-azul);
+}
 
 
 .qz-podio-columna--1 .qz-podio-escalon {
@@ -2784,6 +2801,11 @@ body.qz-modal-abierta {
     border: 1px solid var(--color-texto);
     background: var(--color-naranja);
 }
+
+#podio_soh .qz-ranking-final-box {
+    background: var(--color-azul);
+}
+
 
 .qz-ranking-final-lista {
     list-style: none;
