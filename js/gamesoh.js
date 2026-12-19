@@ -5,11 +5,11 @@ $(function () {
     var maxRondasPorDefecto = 10;
     var rondasPermitidas = [5, 10, 15, 20];
 
-var iconosPodioPng = {
-    primero: "media/podio/trofeoazul.png",
-    segundo: "media/podio/estrellaazul.png",
-    tercero: "media/podio/llamaazul.png"
-};
+    var iconosPodioPng = {
+        primero: "media/podio/trofeoazul.png",
+        segundo: "media/podio/estrellaazul.png",
+        tercero: "media/podio/llamaazul.png"
+    };
 
     var categorias = [
         { nombre: "Old School Reggaeton", artistas: ["Daddy Yankee", "Don Omar", "Wisin & Yandel", "Tego Calderon"] },
@@ -75,6 +75,7 @@ var iconosPodioPng = {
     var estaRevelada = false;
     var cargandoCancion = false;
     var partidaIniciada = false;
+    var partidaTerminada = false;
     var pendienteSiguienteRonda = false;
     var tokenReproduccion = 0;
 
@@ -107,6 +108,7 @@ var iconosPodioPng = {
 
     var $modalWinner = $("#soh-winner-modal");
     var $winnerGrid = $("#soh-winner-grid");
+    var $btnWinnerSkip = $("#soh-winner-skip");
 
     $circuloCrono.attr("stroke-dasharray", perimetroCirculo);
     $circuloCrono.attr("stroke-dashoffset", perimetroCirculo);
@@ -187,7 +189,7 @@ var iconosPodioPng = {
             return "<span class='qz-score-medalla' aria-hidden='true'></span>";
         }
         return "<span class='qz-score-medalla'>" +
-            "<img src='" + rutaPng + "' alt='Puesto " + (posicion + 1) + "' class='qz-score-medalla-img'>" +
+            "<img src='" + rutaPng + "' alt='Puesto " + (posicion + 1) + "' class='qz-score-medalla-img' onerror=\"this.parentNode.style.display='none'\">" +
             "</span>";
     }
 
@@ -237,6 +239,17 @@ var iconosPodioPng = {
             ganadorRondaId = idJugador;
             puntosGanadorRonda = puntosDeEstaRonda;
         }
+        pintarScoreboard();
+    }
+
+    function revertirGanadorRondaActual() {
+        if (ganadorRondaId === null) return;
+        var anterior = jugadores.find(function (p) { return p.id === ganadorRondaId; });
+        if (anterior) {
+            anterior.puntos = Math.max(0, anterior.puntos - (puntosGanadorRonda || puntosRondaActual || puntosPorAcierto));
+        }
+        ganadorRondaId = null;
+        puntosGanadorRonda = 0;
         pintarScoreboard();
     }
 
@@ -467,28 +480,51 @@ var iconosPodioPng = {
         }
     }
 
+    function resetearPartidaSipOrHit() {
+        totalRondas = leerRondasConfiguradas();
+        configGuardada = JSON.parse(sessionStorage.getItem("siporhit_soh_config")) || {};
+        rondaActual = 0;
+        partidaIniciada = false;
+        partidaTerminada = false;
+        usadas.clear();
+        ganadorRondaId = null;
+        puntosGanadorRonda = 0;
+        cancionActual = null;
+        resetearReglaPorDefecto();
+        inicializarJugadores();
+        pintarScoreboard();
+        actualizarProgresoRonda();
+        mostrarVistaEscucha("Press START to begin", "parado");
+        $btnRepeat.prop("disabled", true);
+        $btnReveal.prop("disabled", true);
+        setTextoBotonPrincipal("START");
+    }
+
+    function abrirPodioFinJuego() {
+        partidaTerminada = true;
+        setTextoBotonPrincipal("NEW GAME");
+        if (window.DrinkableModales && typeof window.DrinkableModales.abrirPodio === "function") {
+            window.DrinkableModales.abrirPodio(jugadores, {
+                guardarMemoria: true,
+                sumarAlHistorico: true
+            });
+        } else {
+            resetearPartidaSipOrHit();
+        }
+    }
+
     async function lanzarSiguienteRonda() {
         if (cargandoCancion) return;
         cerrarModalWinner();
         detenerAudio();
 
+        if (partidaTerminada) {
+            resetearPartidaSipOrHit();
+            return;
+        }
+
         if (partidaIniciada && rondaActual >= totalRondas) {
-            totalRondas = leerRondasConfiguradas();
-            configGuardada = JSON.parse(sessionStorage.getItem("siporhit_soh_config")) || {};
-            rondaActual = 0;
-            partidaIniciada = false;
-            usadas.clear();
-            ganadorRondaId = null;
-            puntosGanadorRonda = 0;
-            cancionActual = null;
-            resetearReglaPorDefecto();
-            inicializarJugadores();
-            pintarScoreboard();
-            actualizarProgresoRonda();
-            mostrarVistaEscucha("Press START to begin", "parado");
-            $btnRepeat.prop("disabled", true);
-            $btnReveal.prop("disabled", true);
-            setTextoBotonPrincipal("START");
+            abrirPodioFinJuego();
             return;
         }
 
@@ -514,7 +550,7 @@ var iconosPodioPng = {
             reproducirConCuentaAtras(duracionCorte, true);
 
             if (rondaActual >= totalRondas) {
-                setTextoBotonPrincipal("NEW GAME");
+                setTextoBotonPrincipal("FINISH GAME");
             } else {
                 setTextoBotonPrincipal("NEXT SONG");
             }
@@ -548,6 +584,13 @@ var iconosPodioPng = {
         }, 260);
     });
 
+    $btnWinnerSkip.on("click", function () {
+        if (timerAvanceWinner !== null) return;
+        revertirGanadorRondaActual();
+        cerrarModalWinner();
+        lanzarSiguienteRonda();
+    });
+
     $modalWinner.on("click", "[data-cerrar-modal]", function () {
         cerrarModalWinner();
     });
@@ -570,7 +613,11 @@ var iconosPodioPng = {
 
     $btnNext.on("click", function () {
         if ($(this).prop("disabled")) return;
-        if (partidaIniciada && estaRevelada && !pendienteSiguienteRonda && rondaActual < totalRondas) {
+        if (partidaTerminada) {
+            resetearPartidaSipOrHit();
+            return;
+        }
+        if (partidaIniciada && estaRevelada && !pendienteSiguienteRonda) {
             abrirModalWinner();
             return;
         }
@@ -582,12 +629,5 @@ var iconosPodioPng = {
         if (evento.originalEvent && evento.originalEvent.persisted) detenerAudio();
     });
 
-    resetearReglaPorDefecto();
-    inicializarJugadores();
-    pintarScoreboard();
-    actualizarProgresoRonda();
-    setIconoAudio("parado");
-    setTextoBotonPrincipal("START");
-    $btnRepeat.prop("disabled", true);
-    $btnReveal.prop("disabled", true);
+    resetearPartidaSipOrHit();
 });

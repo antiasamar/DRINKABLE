@@ -102,7 +102,7 @@
         </main>
     </div>
 
-        <!-- marquesinas -->
+    <!-- marquesinas -->
     <div class="marquesinas_cruzadas">
         <!-- marquesina1 -->
         <div class="marquesina1">
@@ -222,44 +222,75 @@
         <div class="soh-modal__card">
             <h2 id="soh-winner-titulo" class="soh-modal__titulo">And the winner is...</h2>
             <div id="soh-winner-grid" class="soh-winner-grid"></div>
+            <button type="button" id="soh-winner-skip" class="soh-winner-skip">No winner / Skip round</button>
         </div>
     </div>
 
+    <!-- footer -->
     <footer class="footer">
+        <!-- personajes -->
         <div class="footer_personajes">
-            <div class="footer_personaje footer_personaje--azulin" data-tooltip="Drag me"><span class="footer_personaje-anim"><img src="media/img/personajes/azulin.png" alt="Azulin"></span></div>
-            <div class="footer_personaje footer_personaje--amarillin" data-tooltip="Drag me"><span class="footer_personaje-anim"><img src="media/img/personajes/amarillin.png" alt="Amarillin"></span></div>
-            <div class="footer_personaje footer_personaje--verdecin" data-tooltip="Drag me"><span class="footer_personaje-anim"><img src="media/img/personajes/verdecin.png" alt="Verdecin"></span></div>
-            <div class="footer_personaje footer_personaje--naranjin" data-tooltip="Drag me"><span class="footer_personaje-anim"><img src="media/img/personajes/naranjin.png" alt="Naranjin"></span></div>
-            <div class="footer_personaje footer_personaje--rosin" data-tooltip="Drag me"><span class="footer_personaje-anim"><img src="media/img/personajes/rosin.png" alt="Rosin"></span></div>
+            <div class="footer_personaje footer_personaje--azulin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/azulin.png" alt="Azulin">
+                </span>
+            </div>
+            <div class="footer_personaje footer_personaje--amarillin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/amarillin.png" alt="Amarillin">
+                </span>
+            </div>
+            <div class="footer_personaje footer_personaje--verdecin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/verdecin.png" alt="Verdecin">
+                </span>
+            </div>
+            <div class="footer_personaje footer_personaje--naranjin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/naranjin.png" alt="Naranjin">
+                </span>
+            </div>
+            <div class="footer_personaje footer_personaje--rosin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/rosin.png" alt="Rosin">
+                </span>
+            </div>
         </div>
 
+        <!-- contenido -->
         <div class="footer_contenedor">
             <h2 class="footer_logo">DRINKABLE</h2>
+
             <nav class="footer_nav">
                 <a href="quizzy.html">QUIZZY</a>
                 <a href="siporhit.html">SIP OR HIT</a>
                 <a href="guessaholic.html">GUESSAHOLIC</a>
                 <a href="spillit.html">SPILL IT</a>
             </nav>
+
             <div class="footer_newsletter">
                 <h3 class="footer_newsletter-titulo">Sign up for the newsletter</h3>
+
                 <form class="footer_form">
                     <input type="text" class="footer_input" placeholder="Name" aria-label="Name" required>
                     <input type="text" class="footer_input" placeholder="Surname" aria-label="Surname" required>
                     <input type="email" class="footer_input" placeholder="Email" aria-label="Email" required>
+
                     <label class="footer_checkbox-label">
                         <input type="checkbox" class="footer_checkbox" required>
                         <span class="footer_checkbox-custom"></span>
                         <span>Accept the terms and conditions</span>
                     </label>
+
                     <button type="submit" class="footer_boton">SUBSCRIBE</button>
                 </form>
             </div>
         </div>
 
+        <!-- legal -->
         <div class="footer_bottom">
             <span class="footer_copy">© Drinkable 2026</span>
+
             <div class="footer_legales">
                 <a href="#">Terms and Conditions</a>
                 <a href="#">Privacy Policy</a>
@@ -268,10 +299,93 @@
         </div>
     </footer>
 
+    <!-- Modal 1: Podio / Game Over -->
+     <div id="podio_soh">
+        <div class="qz-modal-backdrop" id="qz-modal-podio" aria-hidden="true">
+            <div class="qz-modal qz-modal--podio" role="dialog" aria-modal="true" aria-labelledby="qz-podio-titulo">
+                <button type="button" class="qz-modal-cerrar" id="qz-cerrar-podio" aria-label="Close modal">×</button>
+
+                <div class="qz-modal-cabecera">
+                    <span class="qz-badge-naranja" id="qz-podio-titulo">GAME OVER!</span>
+                    <h2 class="qz-modal-subtitulo-grande">THE PODIUM:</h2>
+                </div>
+
+                <div class="qz-podio-grid">
+                    <div class="qz-podio-escenario" id="qz-podio-escenario"></div>
+
+                    <aside class="qz-ranking-final-wrap" aria-label="Final ranking">
+                        <h3 class="qz-ranking-final-titulo">Final ranking</h3>
+                        <div class="qz-ranking-final-box">
+                            <ul class="qz-ranking-final-lista" id="qz-ranking-final-lista"></ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <div class="qz-modal-pie">
+                    <button type="button" class="qz-btn-play-another" id="qz-btn-play-another">
+                        PLAY ANOTHER GAME
+                        <span class="qz-flecha-larga" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 2: Elegir siguiente juego -->
+        <div class="qz-modal-backdrop" id="qz-modal-juegos" aria-hidden="true">
+            <div class="qz-modal qz-modal--juegos" role="dialog" aria-modal="true" aria-labelledby="qz-juegos-titulo">
+                <button type="button" class="qz-modal-cerrar" id="qz-cerrar-juegos" aria-label="Close modal">×</button>
+
+                <div class="qz-modal-cabecera">
+                    <span class="qz-badge-amarillo" id="qz-juegos-titulo">PLAY ANOTHER GAME</span>
+                    <h2 class="qz-modal-aviso-carry">Your scores will carry over to the next game!</h2>
+                </div>
+
+                <div class="qz-juegos-lista">
+                    <button type="button" class="qz-juego-card qz-juego-card--sip" data-juego="siporhit.html">
+                        <img src="media/img/sip.png" alt="Sip or Hit" class="qz-juego-avatar">
+                        <div class="qz-juego-info">
+                            <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                            <strong class="qz-juego-nombre">SIP OR HIT</strong>
+                            <p class="qz-juego-desc">4-second audio clips. Fast guesses. Big sips.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="qz-juego-card qz-juego-card--guess" data-juego="guessaholic.html">
+                        <img src="media/img/guess.png" alt="Guessaholic" class="qz-juego-avatar">
+                        <div class="qz-juego-info">
+                            <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                            <strong class="qz-juego-nombre">GUESSAHOLIC</strong>
+                            <p class="qz-juego-desc">Interpret it correctly, otherwise, you drink.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="qz-juego-card qz-juego-card--spill" data-juego="spillit.html">
+                        <img src="media/img/spill.png" alt="Spill It" class="qz-juego-avatar">
+                        <div class="qz-juego-info">
+                            <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                            <strong class="qz-juego-nombre">SPILL IT</strong>
+                            <p class="qz-juego-desc">Answer honestly or take the challenge.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="qz-juego-card qz-juego-card--quizzy" data-juego="quizzy.html">
+                        <img src="media/img/quiz.png" alt="Quizzy" class="qz-juego-avatar">
+                        <div class="qz-juego-info">
+                            <span class="qz-juego-tag">UP TO 5 PARTICIPANTS</span>
+                            <strong class="qz-juego-nombre">QUIZZY</strong>
+                            <p class="qz-juego-desc">Pick your topics, beat the clock.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
     <script src="js/lobby.js"></script>
+    <script src="js/modales_fin_juego.js"></script>
     <script src="js/gamesoh.js"></script>
     <script src="js/app.js"></script>
     <script>feather.replace();</script>

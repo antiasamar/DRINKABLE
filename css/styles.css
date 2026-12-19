@@ -1279,6 +1279,27 @@ b {
     padding: 4px 8px;
 }
 
+.soh-winner-skip {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--color-texto, #1d1b1a);
+    background-color: transparent;
+    color: var(--color-texto, #1d1b1a);
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.soh-winner-skip:hover {
+    background-color: rgba(29, 27, 26, 0.08);
+    transform: translateY(-1px);
+}
+
 /* ---------- winner ---------- */
 .soh-modal[hidden] {
     display: none;
