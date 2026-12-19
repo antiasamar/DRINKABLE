@@ -36,24 +36,6 @@
 
 
     <!-- juego -->
-     
-    <!-- <section id="quizzy">
-
-      
-        <div class="base_contenedor">
-
-           
-            <header class="base_cabecera" id="quizzy-game-cabecera">
-                <img src="media/img/quiz.png" class="base_avatar">
-
-                <div class="base_cabecera-info">
-                    <span class="base_etiqueta">UP TO 5 PARTICIPANTS</span>
-                    <h1 class="base_titulo">QUIZZY</h1>
-                    <p class="base_subtitulo">Pick your topics, beat the clock.</p>
-                </div>
-            </header>
-     
-    </section> -->
 
     <main class="qz-main">
         <!-- Cabecera -->
@@ -310,7 +292,85 @@
     </div>
     </footer>
 
-    
+    <!-- Modal 1: Podio / Game Over -->
+<div class="qz-modal-backdrop" id="qz-modal-podio" aria-hidden="true">
+    <div class="qz-modal qz-modal--podio" role="dialog" aria-modal="true" aria-labelledby="qz-podio-titulo">
+        <button type="button" class="qz-modal-cerrar" id="qz-cerrar-podio" aria-label="Close modal">×</button>
+
+        <div class="qz-modal-cabecera">
+            <span class="qz-badge-naranja" id="qz-podio-titulo">GAME OVER!</span>
+            <h2 class="qz-modal-subtitulo-grande">THE PODIUM:</h2>
+        </div>
+
+        <div class="qz-podio-grid">
+            <div class="qz-podio-escenario" id="qz-podio-escenario"></div>
+
+            <aside class="qz-ranking-final-wrap" aria-label="Final ranking">
+                <h3 class="qz-ranking-final-titulo">Final ranking</h3>
+                <div class="qz-ranking-final-box">
+                    <ul class="qz-ranking-final-lista" id="qz-ranking-final-lista"></ul>
+                </div>
+            </aside>
+        </div>
+
+        <div class="qz-modal-pie">
+            <button type="button" class="qz-btn-play-another" id="qz-btn-play-another">
+                PLAY ANOTHER GAME
+                <span class="qz-flecha-larga" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal 2: Elegir siguiente juego -->
+    <div class="qz-modal-backdrop" id="qz-modal-juegos" aria-hidden="true">
+        <div class="qz-modal qz-modal--juegos" role="dialog" aria-modal="true" aria-labelledby="qz-juegos-titulo">
+            <button type="button" class="qz-modal-cerrar" id="qz-cerrar-juegos" aria-label="Close modal">×</button>
+
+            <div class="qz-modal-cabecera">
+                <span class="qz-badge-amarillo" id="qz-juegos-titulo">PLAY ANOTHER GAME</span>
+                <h2 class="qz-modal-aviso-carry">Your scores will carry over to the next game!</h2>
+            </div>
+
+            <div class="qz-juegos-lista">
+                <button type="button" class="qz-juego-card qz-juego-card--sip" data-juego="siporhit.html">
+                    <img src="media/img/sip.png" alt="Sip or Hit" class="qz-juego-avatar">
+                    <div class="qz-juego-info">
+                        <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                        <strong class="qz-juego-nombre">SIP OR HIT</strong>
+                        <p class="qz-juego-desc">4-second audio clips. Fast guesses. Big sips.</p>
+                    </div>
+                </button>
+
+                <button type="button" class="qz-juego-card qz-juego-card--guess" data-juego="guessaholic.html">
+                    <img src="media/img/guess.png" alt="Guessaholic" class="qz-juego-avatar">
+                    <div class="qz-juego-info">
+                        <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                        <strong class="qz-juego-nombre">GUESSAHOLIC</strong>
+                        <p class="qz-juego-desc">Interpret it correctly, otherwise, you drink.</p>
+                    </div>
+                </button>
+
+                <button type="button" class="qz-juego-card qz-juego-card--spill" data-juego="spillit.html">
+                    <img src="media/img/spill.png" alt="Spill It" class="qz-juego-avatar">
+                    <div class="qz-juego-info">
+                        <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                        <strong class="qz-juego-nombre">SPILL IT</strong>
+                        <p class="qz-juego-desc">Answer honestly or take the challenge.</p>
+                    </div>
+                </button>
+
+                <button type="button" class="qz-juego-card qz-juego-card--quizzy" data-juego="quizzy.html">
+                    <img src="media/img/quiz.png" alt="Quizzy" class="qz-juego-avatar">
+                    <div class="qz-juego-info">
+                        <span class="qz-juego-tag">UP TO 5 PARTICIPANTS</span>
+                        <strong class="qz-juego-nombre">QUIZZY</strong>
+                        <p class="qz-juego-desc">Pick your topics, beat the clock.</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
 
 
     <!-- js -->
@@ -318,6 +378,7 @@
     <script>feather.replace();</script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="js/modales_fin_juego.js"></script>
     <script src="js/gamequizzy.js"></script>
     <script src="js/app.js"></script>
 </body>

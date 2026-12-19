@@ -14,8 +14,14 @@ $(function () {
 
     var jugadoresGuardados = JSON.parse(sessionStorage.getItem("siporhit_jugadores")) || [];
     var configGuardada = JSON.parse(sessionStorage.getItem("siporhit_quiz_config")) || {};
-    var rondasGuardadas = Number(configGuardada.rondas || sessionStorage.getItem("siporhit_rondas") || 10);
+    var rondasGuardadas = Number(
+        sessionStorage.getItem("siporhit_rondas_objetivo") ||
+        configGuardada.rondas ||
+        sessionStorage.getItem("siporhit_rondas") ||
+        10
+    );
     var preguntasGuardadas = JSON.parse(sessionStorage.getItem("siporhit_preguntas")) || [];
+    var urlPreguntasGuardadas = sessionStorage.getItem("siporhit_preguntas_url") || "";
 
     var jugadores = [];
     var preguntas = [];
@@ -24,6 +30,7 @@ $(function () {
     var turnoDentroDeRonda = 0;
     var indicePreguntaGlobal = 0;
     var preguntaRespondida = false;
+    var partidaFinalizada = false;
     var tiempoRestante = duracionCrono;
     var intervaloCrono = null;
 
@@ -190,8 +197,45 @@ $(function () {
         }, paso * 1000);
     }
 
+    function esUltimaPregunta() {
+        return (
+            rondaActual >= totalRondas - 1 &&
+            turnoDentroDeRonda >= jugadores.length - 1
+        ) || (indicePreguntaGlobal >= preguntas.length - 1);
+    }
+
+    function limpiarEstadoPartida() {
+        sessionStorage.removeItem("siporhit_preguntas");
+        sessionStorage.removeItem("siporhit_preguntas_url");
+        sessionStorage.removeItem("siporhit_rondas_objetivo");
+    }
+
+    function abrirModalFinJuego() {
+        if (partidaFinalizada) {
+            return;
+        }
+        partidaFinalizada = true;
+        detenerCrono();
+        limpiarEstadoPartida();
+
+        $estadoJuego.text("");
+        $categoria.text("GAME OVER");
+        $preguntaTexto.text("Final scores");
+        $opcionesGrid.html(
+            "<button type='button' class='qz-opcion-btn correcta' id='qz-abrir-podio-manual'>VIEW PODIUM</button>"
+        );
+        $btnSiguiente.prop("disabled", true).text("FINISHED");
+
+        if (window.DrinkableModales && typeof window.DrinkableModales.abrirPodio === "function") {
+            window.DrinkableModales.abrirPodio(jugadores, {
+                guardarMemoria: true,
+                sumarAlHistorico: true
+            });
+        }
+    }
+
     function tiempoAgotado() {
-        if (preguntaRespondida) {
+        if (preguntaRespondida || partidaFinalizada) {
             return;
         }
         preguntaRespondida = true;
@@ -204,11 +248,16 @@ $(function () {
         });
 
         $estadoJuego.text("Time is up! +0 points.");
-        $btnSiguiente.prop("disabled", false);
+
+        if (esUltimaPregunta()) {
+            setTimeout(abrirModalFinJuego, 700);
+        } else {
+            $btnSiguiente.prop("disabled", false);
+        }
     }
 
     function manejarRespuesta($botonPulsado) {
-        if (preguntaRespondida) {
+        if (preguntaRespondida || partidaFinalizada) {
             return;
         }
         preguntaRespondida = true;
@@ -233,11 +282,23 @@ $(function () {
         }
 
         pintarScoreboard();
-        $btnSiguiente.prop("disabled", false);
+
+        if (esUltimaPregunta()) {
+            setTimeout(abrirModalFinJuego, 700);
+        } else {
+            $btnSiguiente.prop("disabled", false);
+        }
     }
 
     function pintarTurnoActual() {
-        if (rondaActual >= totalRondas || indicePreguntaGlobal >= preguntas.length) {
+        if (partidaFinalizada) {
+            return;
+        }
+        if (
+            rondaActual >= totalRondas ||
+            indicePreguntaGlobal < 0 ||
+            indicePreguntaGlobal >= preguntas.length
+        ) {
             mostrarResumenFinal();
             return;
         }
@@ -273,32 +334,25 @@ $(function () {
     }
 
     function mostrarResumenFinal() {
-        detenerCrono();
-        $estadoJuego.text("");
-        $categoria.text("GAME OVER");
-        $preguntaTexto.text("Final scores");
-        $opcionesGrid.html(
-            "<button type='button' class='qz-opcion-btn correcta' id='qz-volver-lobby'>PLAY AGAIN</button>"
-        );
-        $btnSiguiente.prop("disabled", true).text("FINISHED");
+        abrirModalFinJuego();
     }
 
     function prepararPreguntasDesdeLista(listaFuente) {
         var necesarias = calcularTotalPreguntasNecesarias();
-        var disponibles = Math.min(listaFuente.length, necesarias);
-        var rondasCompletasPosibles = Math.floor(disponibles / jugadores.length);
+        preguntas = listaFuente.slice(0, necesarias);
 
-        if (rondasCompletasPosibles < 1 && disponibles > 0) {
-            totalRondas = 1;
-            preguntas = listaFuente.slice(0, disponibles);
-        } else {
-            totalRondas = Math.min(totalRondas, Math.max(rondasCompletasPosibles, 1));
-            preguntas = listaFuente.slice(0, totalRondas * jugadores.length);
+        // Si por alguna razón extrema hay menos preguntas que totalRondas * jugadores,
+        // recicla sin reiniciar a 0 en medio del turno de forma silenciosa
+        if (preguntas.length < necesarias && listaFuente.length > 0) {
+            while (preguntas.length < necesarias) {
+                preguntas.push(listaFuente[preguntas.length % listaFuente.length]);
+            }
         }
 
         rondaActual = 0;
         turnoDentroDeRonda = 0;
         indicePreguntaGlobal = 0;
+        partidaFinalizada = false;
         pintarTurnoActual();
     }
 
@@ -309,12 +363,19 @@ $(function () {
 
         fetch(urlPeticion)
             .then(function (respuesta) {
+                if (!respuesta.ok) {
+                    throw new Error("HTTP " + respuesta.status);
+                }
                 return respuesta.json();
             })
             .then(function (datos) {
-                console.log(datos);
+                if (datos && datos.response_code === 5) {
+                    $estadoJuego.text("Límite de peticiones de la API. Espera unos segundos.");
+                    $preguntaTexto.text("No se pudieron cargar preguntas nuevas.");
+                    return;
+                }
 
-                if (!datos.results || datos.results.length === 0) {
+                if (!datos || !datos.results || datos.results.length === 0) {
                     $estadoJuego.text("No hay preguntas disponibles para esa configuración.");
                     $preguntaTexto.text("Vuelve al lobby y prueba otra categoría o dificultad.");
                     return;
@@ -337,6 +398,7 @@ $(function () {
                 }
 
                 sessionStorage.setItem("siporhit_preguntas", JSON.stringify(limpias));
+                sessionStorage.setItem("siporhit_preguntas_url", urlPeticion);
                 prepararPreguntasDesdeLista(limpias);
             })
             .catch(function () {
@@ -346,15 +408,19 @@ $(function () {
     }
 
     $opcionesGrid.on("click", ".qz-opcion-btn", function () {
-        if ($(this).attr("id") === "qz-volver-lobby") {
-            window.location.href = "quizzy_lobby.html";
+        if ($(this).attr("id") === "qz-abrir-podio-manual") {
+            if (window.DrinkableModales && typeof window.DrinkableModales.abrirPodio === "function") {
+                window.DrinkableModales.abrirPodio(jugadores, {
+                    guardarMemoria: false
+                });
+            }
             return;
         }
         manejarRespuesta($(this));
     });
 
     $btnSiguiente.on("click", function () {
-        if ($(this).prop("disabled")) {
+        if ($(this).prop("disabled") || partidaFinalizada) {
             return;
         }
 
@@ -373,12 +439,25 @@ $(function () {
         }
     });
 
+    $(window).on("pagehide", function () {
+        detenerCrono();
+    });
+
+    $(window).on("pageshow", function (evento) {
+        if (evento.originalEvent && evento.originalEvent.persisted) {
+            detenerCrono();
+        }
+    });
+
     inicializarJugadores();
     pintarScoreboard();
 
-    if (preguntasGuardadas.length >= calcularTotalPreguntasNecesarias() && preguntasGuardadas.length > 0) {
+    var urlEsperada = construirUrlDesdeConfig();
+    if (preguntasGuardadas.length > 0 && urlPreguntasGuardadas === urlEsperada) {
         prepararPreguntasDesdeLista(preguntasGuardadas);
     } else {
+        sessionStorage.removeItem("siporhit_preguntas");
+        sessionStorage.removeItem("siporhit_preguntas_url");
         cargarPreguntasConFetch();
     }
 });

@@ -750,12 +750,69 @@
         </div>
     </footer>
 
+    <!-- modal newsletter -->
+    <div class="newsletter-modal" id="newsletterModal" role="dialog" aria-modal="true" aria-labelledby="newsletterModalTitle" hidden>
+        <div class="newsletter-modal_backdrop" data-close-modal></div>
+
+        <div class="newsletter-modal_dialog">
+            <button type="button" class="newsletter-modal_close" aria-label="Close modal" data-close-modal>&times;</button>
+
+            <h2 class="newsletter-modal_title" id="newsletterModalTitle">You’re on the list!</h2>
+
+            <p class="newsletter-modal_text">
+                Thanks for subscribing! You're officially part of the
+                <strong class="newsletter-modal_brand">DRINKABLE</strong>
+                crew. Get ready for updates, new games and plenty of fun coming your way.
+            </p>
+
+            <a href="index.html" class="newsletter-modal_cta">
+                <span>LET’S PLAY</span>
+                <img src="media/img/Arrow 1.png" alt="">
+            </a>
+
+            <p class="newsletter-modal_note">Drinkable · Play responsibly. Take care of yourself.</p>
+        </div>
+    </div>
+
+    <!-- Modal verificación de edad (18+) -->
+    <div class="dk-edad-backdrop" id="dk-modal-edad" aria-hidden="true">
+        <div class="dk-edad-modal" role="dialog" aria-modal="true" aria-labelledby="dk-edad-titulo" aria-describedby="dk-edad-desc">
+            <div class="dk-edad-cuerpo">
+                <span class="dk-edad-badge" id="dk-edad-titulo">HOLD ON!</span>
+                <h2 class="dk-edad-pregunta">Are you 18 or older?</h2>
+                <p class="dk-edad-texto" id="dk-edad-desc">
+                    <strong class="dk-edad-marca">DRINKABLE</strong> is intended for adults only.
+                    Please confirm your age to enter and get the games started.
+                </p>
+
+                <div class="dk-edad-acciones">
+                    <button type="button" class="dk-edad-btn dk-edad-btn--si" id="dk-edad-si">
+                        YES, I’M 18+
+                    </button>
+                    <button type="button" class="dk-edad-btn dk-edad-btn--no" id="dk-edad-no">
+                        NO, I’M UNDER 18
+                    </button>
+                </div>
+
+                <p class="dk-edad-aviso-menor" id="dk-edad-aviso-menor" hidden>
+                    You need to be 18 or older to enter. Redirecting…
+                </p>
+            </div>
+
+            <footer class="dk-edad-pie">
+                Drinkable · Play responsibly. Take care of yourself.
+            </footer>
+        </div>
+    </div>
+
+
+
     <!-- js -->
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
     <script>feather.replace();</script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-    <script src="../js/lobby.js"></script>
-    <script src="../js/app.js"></script>
+    <script src="js/modal_edad.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
