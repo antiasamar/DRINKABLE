@@ -71,7 +71,9 @@ b {
 .cabecera {
     position: sticky;
     width: 100%;
-    z-index: 9999;
+    top: 0;
+    left: 0;
+    z-index: 900;
     background-color: var(--color-amarillo);
     color: var(--color-texto);
     font-family: var(--fuente-subtitulos-body);
