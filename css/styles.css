@@ -1516,7 +1516,7 @@ b {
     }
 
     .qz-grid > .qz-columna-juego {
-        max-width: 90vw;
+        width: 90vw;
         justify-content: center;
     }
 
@@ -2708,5 +2708,5 @@ body.qz-modal-abierta {
         text-align: center;
     }
 
-    
+
 }
