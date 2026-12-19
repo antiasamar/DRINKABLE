@@ -689,7 +689,8 @@ b {
 /* ---------- [SIP OR HIT]---------- */
 
 #siporhit, 
-#quizzy {
+#quizzy,
+#guessaholic {
     padding: 3rem 1.5rem;
     position: relative;
     display: flex;
@@ -1086,7 +1087,7 @@ b {
     background-color: var(--color-l-naranja);
 }
 
-#quizzy_lobby {
+#quizzy_lobby, #guessaholic_lobby {
      width: 100%;
     display: flex;
     flex-direction: column;
@@ -1592,6 +1593,43 @@ b {
         display: none;
     }
 }
+
+
+/* GUESSAHOLIC */
+
+/* --- contenedor ---  */
+
+#guessaholic-cabecera, #cabecera-guessaholic {
+    background-color: var(--color-l-verde);
+}
+
+#guessaholic_boton {
+    background-color: var(--color-verde);
+}
+
+/* --- lobby --- */
+
+#guessaholic_lobby > .lobby_box {
+    background-color: var(--color-l-verde)
+}
+
+#guessaholic_lobby > .lobby_box > .lobby_jugadores-grid > aside.lobby_lista-jugadores {
+    background-color: var(--color-verde);
+}
+
+#guessaholic_lobby > .lobby_box > .lobby_rondas > .lobby_ronda {
+    background-color: var(--color-verde);
+}
+
+#guessaholic_lobby > .lobby_box > .lobby_rondas > .lobby_ronda.activa {
+    background-color: var(--color-amarillo); 
+}
+
+#guessaholic_lobby > a > .base_boton {
+    background-color: var(--color-verde);
+}
+
+
 
 
 
