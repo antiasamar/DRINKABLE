@@ -1,0 +1,593 @@
+// [GAME SIP OR HIT]
+$(function () {
+    var duracionCorte = 4;
+    var puntosPorAcierto = 1;
+    var maxRondasPorDefecto = 10;
+    var rondasPermitidas = [5, 10, 15, 20];
+
+var iconosPodioPng = {
+    primero: "media/podio/trofeoazul.png",
+    segundo: "media/podio/estrellaazul.png",
+    tercero: "media/podio/llamaazul.png"
+};
+
+    var categorias = [
+        { nombre: "Old School Reggaeton", artistas: ["Daddy Yankee", "Don Omar", "Wisin & Yandel", "Tego Calderon"] },
+        { nombre: "Spanish Urban", artistas: ["Mushkaa", "Lorna", "Bad Gyal", "Quevedo"] },
+        { nombre: "Spanish Pop", artistas: ["Estopa", "El Canto del Loco", "Melendi", "La Oreja de Van Gogh"] },
+        { nombre: "International Pop", artistas: ["Dua Lipa", "Bruno Mars", "Rihanna", "The Weeknd"] },
+        { nombre: "Classic Rock", artistas: ["Queen", "AC/DC", "Guns N' Roses", "Nirvana"] },
+        { nombre: "Disney & Movies", artistas: ["El Rey Leon", "Frozen", "Toy Story", "Shrek"] },
+        { nombre: "Party & Summer", artistas: ["Chayanne", "David Bisbal", "Shakira", "Pitbull"] },
+        { nombre: "Urban Hits", artistas: ["Quevedo", "Rosalia", "Bad Bunny", "C. Tangana"] },
+        { nombre: "80s / 90s Throwbacks", artistas: ["Michael Jackson", "ABBA", "Madonna", "Backstreet Boys"] },
+        { nombre: "Electronic / Dance", artistas: ["Daft Punk", "Avicii", "Calvin Harris", "David Guetta"] },
+        { nombre: "Final Round · Top Hits", artistas: ["Coldplay", "Imagine Dragons", "Karol G", "Adele"] }
+    ];
+
+    var reglasRonda = [
+        { texto: "Whoever wins the round gets 1 point and hands out 2 sips.", puntos: 1 },
+        { texto: "Double trouble: winner gets 2 points and hands out 3 sips.", puntos: 2 },
+        { texto: "Fast ear: winner gets 1 point and everyone else takes 1 sip.", puntos: 1 },
+        { texto: "High stakes: winner gets 2 points, last place takes 2 sips.", puntos: 2 },
+        { texto: "Crowd favorite: winner gets 1 point and picks 2 people to sip.", puntos: 1 },
+        { texto: "Bonus round: winner gets 2 points and skips the next sip.", puntos: 2 }
+    ];
+
+    function leerRondasConfiguradas() {
+        var configSession = JSON.parse(sessionStorage.getItem("siporhit_soh_config")) || {};
+        var configLocal = JSON.parse(localStorage.getItem("siporhit_soh_config")) || {};
+
+        var candidatos = [
+            new URLSearchParams(window.location.search).get("rounds"),
+            sessionStorage.getItem("siporhit_soh_rondas"),
+            sessionStorage.getItem("siporhit_rondas"),
+            configSession.rondas,
+            configSession.numRondas,
+            localStorage.getItem("siporhit_soh_rondas"),
+            configLocal.rondas
+        ];
+
+        for (var i = 0; i < candidatos.length; i++) {
+            var valor = Number(candidatos[i]);
+            if (rondasPermitidas.indexOf(valor) !== -1) {
+                return valor;
+            }
+            if (valor >= 1 && valor <= 20) {
+                return valor;
+            }
+        }
+        return maxRondasPorDefecto;
+    }
+
+    var jugadoresGuardados = JSON.parse(sessionStorage.getItem("siporhit_jugadores")) || [];
+    var configGuardada = JSON.parse(sessionStorage.getItem("siporhit_soh_config")) || {};
+
+    var jugadores = [];
+    var totalRondas = leerRondasConfiguradas();
+    var rondaActual = 0;
+    var cancionActual = null;
+    var usadas = new Set();
+    var ganadorRondaId = null;
+    var puntosGanadorRonda = 0;
+    var puntosRondaActual = puntosPorAcierto;
+    var reglaRondaActual = null;
+    var estaRevelada = false;
+    var cargandoCancion = false;
+    var partidaIniciada = false;
+    var pendienteSiguienteRonda = false;
+    var tokenReproduccion = 0;
+
+    var audio = new Audio();
+    audio.preload = "auto";
+    var temporizadorCorte = null;
+    var timersCuenta = [];
+    var timerAvanceWinner = null;
+
+    var $circuloCrono = $("#qz-crono-circulo");
+    var radioCirculo = 52;
+    var perimetroCirculo = 2 * Math.PI * radioCirculo;
+    var $contadorRonda = $("#qz-ronda-contador");
+    var $textoSegundos = $("#qz-segundos-texto");
+    var $reglaRonda = $("#soh-regla-ronda");
+    var $categoria = $("#soh-categoria");
+    var $cabeceraRonda = $("#soh-cabecera-ronda");
+    var $vistaEscucha = $("#soh-vista-escucha");
+    var $iconoEstado = $("#soh-icono-estado");
+    var $estadoJuego = $("#soh-estado-juego");
+    var $revelado = $("#soh-revelado");
+    var $portada = $("#soh-portada");
+    var $tituloCancion = $("#soh-titulo-cancion");
+    var $artistaCancion = $("#soh-artista-cancion");
+    var $btnRepeat = $("#soh-btn-repeat");
+    var $btnReveal = $("#soh-btn-reveal");
+    var $btnNext = $("#soh-btn-next");
+    var $btnNextTexto = $btnNext.find("span");
+    var $scoreLista = $("#qz-score-lista");
+
+    var $modalWinner = $("#soh-winner-modal");
+    var $winnerGrid = $("#soh-winner-grid");
+
+    $circuloCrono.attr("stroke-dasharray", perimetroCirculo);
+    $circuloCrono.attr("stroke-dashoffset", perimetroCirculo);
+
+    function setTextoBotonPrincipal(texto) {
+        $btnNextTexto.text(texto);
+        $btnNext.toggleClass("is-start", texto === "START");
+    }
+
+    function setIconoAudio(estado) {
+        if (!$iconoEstado.length) return;
+        var nombreIcono = (estado === "parado") ? "pause" : "music";
+        $iconoEstado.html('<i data-feather="' + nombreIcono + '"></i>');
+        if (window.feather && typeof window.feather.replace === "function") {
+            window.feather.replace();
+        }
+    }
+
+    function elegirAzar(lista) {
+        return lista[Math.floor(Math.random() * lista.length)];
+    }
+
+    function asignarReglaRonda() {
+        var candidatas = reglasRonda;
+        if (reglaRondaActual && reglasRonda.length > 1) {
+            candidatas = reglasRonda.filter(function (r) {
+                return r.texto !== reglaRondaActual.texto;
+            });
+        }
+        reglaRondaActual = elegirAzar(candidatas);
+        puntosRondaActual = reglaRondaActual.puntos || puntosPorAcierto;
+        if ($reglaRonda.length) {
+            $reglaRonda.text(reglaRondaActual.texto);
+        }
+    }
+
+    function resetearReglaPorDefecto() {
+        reglaRondaActual = null;
+        puntosRondaActual = puntosPorAcierto;
+        if ($reglaRonda.length) {
+            $reglaRonda.text(reglasRonda[0].texto);
+        }
+    }
+
+    function inicializarJugadores() {
+        jugadores = [];
+        if (jugadoresGuardados.length > 0) {
+            var limite = Math.min(jugadoresGuardados.length, 6);
+            for (var i = 0; i < limite; i++) {
+                jugadores.push({
+                    id: jugadoresGuardados[i].id !== undefined ? jugadoresGuardados[i].id : i,
+                    nombre: jugadoresGuardados[i].nombre,
+                    img: jugadoresGuardados[i].img || "media/img/sip.png",
+                    puntos: 0
+                });
+            }
+        } else {
+            jugadores = [
+                { id: 1, nombre: "Fiestero", img: "media/img/personajes/naranjin.png", puntos: 0 },
+                { id: 2, nombre: "DJ", img: "media/img/personajes/azulin.png", puntos: 0 },
+                { id: 3, nombre: "Leyenda", img: "media/img/personajes/amarillin.png", puntos: 0 },
+                { id: 4, nombre: "Rocker", img: "media/img/personajes/rosin.png", puntos: 0 },
+                { id: 5, nombre: "Estrella", img: "media/img/personajes/verdecin.png", puntos: 0 }
+            ];
+        }
+    }
+
+    function obtenerIconoPodio(posicion, puntos) {
+        var rutaPng = "";
+        if (!puntos || puntos <= 0) {
+            return "<span class='qz-score-medalla' aria-hidden='true'></span>";
+        }
+        if (posicion === 0) rutaPng = iconosPodioPng.primero;
+        else if (posicion === 1) rutaPng = iconosPodioPng.segundo;
+        else if (posicion === 2) rutaPng = iconosPodioPng.tercero;
+
+        if (!rutaPng) {
+            return "<span class='qz-score-medalla' aria-hidden='true'></span>";
+        }
+        return "<span class='qz-score-medalla'>" +
+            "<img src='" + rutaPng + "' alt='Puesto " + (posicion + 1) + "' class='qz-score-medalla-img'>" +
+            "</span>";
+    }
+
+    function pintarScoreboard() {
+        var ranking = jugadores.slice().sort(function (a, b) {
+            if (b.puntos !== a.puntos) return b.puntos - a.puntos;
+            return a.id - b.id;
+        });
+
+        var html = "";
+        for (var i = 0; i < ranking.length; i++) {
+            var j = ranking[i];
+            var claseGanador = (j.id === ganadorRondaId) ? " activo ganador-ronda" : "";
+            html +=
+                "<li class='qz-score-item" + claseGanador + "' data-jugador-id='" + j.id + "'>" +
+                    "<div class='qz-score-jugador'>" +
+                        "<img src='" + j.img + "' alt='" + j.nombre + "' class='qz-score-avatar'>" +
+                        "<span>" + j.nombre + "</span>" +
+                    "</div>" +
+                    "<div class='qz-score-derecha'>" +
+                        "<span class='qz-score-puntos'>" + j.puntos + "</span>" +
+                        obtenerIconoPodio(i, j.puntos) +
+                    "</div>" +
+                "</li>";
+        }
+        $scoreLista.html(html);
+    }
+
+    function marcarGanadorRonda(idJugador) {
+        var jugador = jugadores.find(function (p) { return p.id === idJugador; });
+        if (!jugador) return;
+
+        var puntosDeEstaRonda = puntosRondaActual || puntosPorAcierto;
+
+        if (ganadorRondaId === idJugador) {
+            jugador.puntos = Math.max(0, jugador.puntos - (puntosGanadorRonda || puntosDeEstaRonda));
+            ganadorRondaId = null;
+            puntosGanadorRonda = 0;
+        } else {
+            if (ganadorRondaId !== null) {
+                var anterior = jugadores.find(function (p) { return p.id === ganadorRondaId; });
+                if (anterior) {
+                    anterior.puntos = Math.max(0, anterior.puntos - (puntosGanadorRonda || puntosDeEstaRonda));
+                }
+            }
+            jugador.puntos += puntosDeEstaRonda;
+            ganadorRondaId = idJugador;
+            puntosGanadorRonda = puntosDeEstaRonda;
+        }
+        pintarScoreboard();
+    }
+
+    function pintarModalWinner() {
+        if (!$winnerGrid.length) return;
+        var html = "";
+        for (var i = 0; i < jugadores.length; i++) {
+            var j = jugadores[i];
+            var seleccionada = (j.id === ganadorRondaId) ? " is-selected" : "";
+            html +=
+                "<button type='button' class='soh-winner-item" + seleccionada + "' data-jugador-id='" + j.id + "'>" +
+                    "<img src='" + j.img + "' alt='" + j.nombre + "' class='soh-winner-avatar'>" +
+                    "<span class='soh-winner-nombre'>" + j.nombre + "</span>" +
+                "</button>";
+        }
+        $winnerGrid.html(html);
+    }
+
+    function abrirModalWinner() {
+        if (!$modalWinner.length) {
+            lanzarSiguienteRonda();
+            return;
+        }
+        detenerAudio();
+        pendienteSiguienteRonda = true;
+        pintarModalWinner();
+        $modalWinner.removeAttr("hidden");
+    }
+
+    function cerrarModalWinner() {
+        if (timerAvanceWinner !== null) {
+            clearTimeout(timerAvanceWinner);
+            timerAvanceWinner = null;
+        }
+        if ($modalWinner.length) {
+            $modalWinner.attr("hidden", true);
+        }
+        pendienteSiguienteRonda = false;
+    }
+
+    function actualizarProgresoRonda() {
+        var mostrado = Math.min(rondaActual, totalRondas);
+        var fraccion = mostrado / totalRondas;
+        var offset = perimetroCirculo * (1 - fraccion);
+        $circuloCrono.attr("stroke-dashoffset", offset);
+        $contadorRonda.text(mostrado + "/" + totalRondas);
+        if ($textoSegundos.length) {
+            $textoSegundos.text(duracionCorte + "s");
+        }
+    }
+
+    function limpiarTimers() {
+        while (timersCuenta.length > 0) {
+            clearTimeout(timersCuenta.pop());
+        }
+        if (temporizadorCorte !== null) {
+            clearTimeout(temporizadorCorte);
+            temporizadorCorte = null;
+        }
+    }
+
+    function detenerAudio() {
+        tokenReproduccion++;
+        limpiarTimers();
+        audio.pause();
+        audio.currentTime = 0;
+        if (!estaRevelada) {
+            setIconoAudio("parado");
+        }
+    }
+
+    function buscarItunesJSONP(termino, limite) {
+        return new Promise(function (resolve, reject) {
+            var cb = "sohCB_" + Math.random().toString(36).slice(2);
+            var script = document.createElement("script");
+            var resuelto = false;
+
+            function limpiar() {
+                delete window[cb];
+                if (script.parentNode) script.parentNode.removeChild(script);
+            }
+
+            var timeoutId = setTimeout(function () {
+                if (resuelto) return;
+                resuelto = true;
+                limpiar();
+                reject(new Error("Timeout JSONP iTunes"));
+            }, 8000);
+
+            window[cb] = function (data) {
+                if (resuelto) return;
+                resuelto = true;
+                clearTimeout(timeoutId);
+                limpiar();
+                resolve((data && data.results) || []);
+            };
+
+            script.onerror = function () {
+                if (resuelto) return;
+                resuelto = true;
+                clearTimeout(timeoutId);
+                limpiar();
+                reject(new Error("Error JSONP iTunes"));
+            };
+
+            var params = new URLSearchParams({
+                term: termino,
+                media: "music",
+                entity: "song",
+                limit: String(limite || 6),
+                country: "ES",
+                callback: cb
+            });
+
+            script.src = "https://itunes.apple.com/search?" + params.toString();
+            document.body.appendChild(script);
+        });
+    }
+
+    async function obtenerCancionRonda(indiceRonda) {
+        var listaCats = (Array.isArray(configGuardada.categorias) && configGuardada.categorias.length > 0)
+            ? configGuardada.categorias
+            : categorias;
+        var cat = listaCats[indiceRonda % listaCats.length];
+        $categoria.html("Category: <b>" + cat.nombre + "</b>");
+
+        for (var intento = 0; intento < 6; intento++) {
+            var artista = elegirAzar(cat.artistas);
+            var resultados = await buscarItunesJSONP(artista, 6);
+            var candidatas = resultados.filter(function (item) {
+                return item && item.previewUrl && !usadas.has(item.trackId);
+            });
+
+            if (candidatas.length > 0) {
+                var elegida = elegirAzar(candidatas);
+                usadas.add(elegida.trackId);
+                return elegida;
+            }
+        }
+        throw new Error("No se encontró preview disponible");
+    }
+
+    function mostrarVistaEscucha(textoEstado, estadoIcono) {
+        estaRevelada = false;
+        $revelado.attr("hidden", true);
+        $cabeceraRonda.removeAttr("hidden");
+        $vistaEscucha.removeAttr("hidden");
+        $estadoJuego.text(textoEstado || "Listening!");
+        setIconoAudio(estadoIcono || "sonar");
+        $btnRepeat.prop("disabled", !cancionActual);
+        $btnReveal.prop("disabled", !cancionActual);
+    }
+
+    function reproducirConCuentaAtras(segundos, conCuenta) {
+        if (!cancionActual || !cancionActual.previewUrl) return;
+
+        detenerAudio();
+        var token = tokenReproduccion;
+        var urlPreview = cancionActual.previewUrl.replace(/^http:\/\//i, "https://");
+        audio.src = urlPreview;
+        audio.currentTime = 0;
+        audio.load();
+
+        function arrancarAudio() {
+            if (token !== tokenReproduccion) return;
+            if (!estaRevelada) {
+                $estadoJuego.text("Listening!");
+                setIconoAudio("sonar");
+            }
+            audio.play().then(function () {
+                if (token !== tokenReproduccion) return;
+                temporizadorCorte = setTimeout(function () {
+                    if (token !== tokenReproduccion) return;
+                    audio.pause();
+                    if (!estaRevelada) {
+                        $estadoJuego.text("Time's up! Reveal the song");
+                        setIconoAudio("parado");
+                    }
+                }, (segundos || duracionCorte) * 1000);
+            }).catch(function () {
+                if (!estaRevelada) {
+                    $estadoJuego.text("Tap Repeat to play");
+                    setIconoAudio("parado");
+                }
+            });
+        }
+
+        if (!conCuenta || estaRevelada) {
+            arrancarAudio();
+            return;
+        }
+
+        setIconoAudio("sonar");
+        $estadoJuego.text("3");
+        timersCuenta.push(setTimeout(function () {
+            if (token === tokenReproduccion) $estadoJuego.text("2");
+        }, 650));
+        timersCuenta.push(setTimeout(function () {
+            if (token === tokenReproduccion) $estadoJuego.text("1");
+        }, 1300));
+        timersCuenta.push(setTimeout(function () {
+            if (token === tokenReproduccion) arrancarAudio();
+        }, 1950));
+    }
+
+    function revelarCancion() {
+        if (!cancionActual) return;
+        detenerAudio();
+        estaRevelada = true;
+
+        var portadaAlta = (cancionActual.artworkUrl100 || "").replace("100x100", "600x600");
+        $portada.attr("src", portadaAlta).attr("alt", cancionActual.trackName || "Album cover");
+        $tituloCancion.text(cancionActual.trackName || "");
+        $artistaCancion.text(cancionActual.artistName || "");
+
+        $cabeceraRonda.attr("hidden", true);
+        $vistaEscucha.attr("hidden", true);
+        $revelado.removeAttr("hidden");
+
+        $btnRepeat.prop("disabled", true);
+        $btnReveal.prop("disabled", true);
+
+        var urlPreview = (cancionActual.previewUrl || "").replace(/^http:\/\//i, "https://");
+        if (urlPreview) {
+            audio.src = urlPreview;
+            audio.currentTime = 0;
+            audio.play().catch(function () {});
+        }
+    }
+
+    async function lanzarSiguienteRonda() {
+        if (cargandoCancion) return;
+        cerrarModalWinner();
+        detenerAudio();
+
+        if (partidaIniciada && rondaActual >= totalRondas) {
+            totalRondas = leerRondasConfiguradas();
+            configGuardada = JSON.parse(sessionStorage.getItem("siporhit_soh_config")) || {};
+            rondaActual = 0;
+            partidaIniciada = false;
+            usadas.clear();
+            ganadorRondaId = null;
+            puntosGanadorRonda = 0;
+            cancionActual = null;
+            resetearReglaPorDefecto();
+            inicializarJugadores();
+            pintarScoreboard();
+            actualizarProgresoRonda();
+            mostrarVistaEscucha("Press START to begin", "parado");
+            $btnRepeat.prop("disabled", true);
+            $btnReveal.prop("disabled", true);
+            setTextoBotonPrincipal("START");
+            return;
+        }
+
+        cargandoCancion = true;
+        partidaIniciada = true;
+        ganadorRondaId = null;
+        puntosGanadorRonda = 0;
+        pintarScoreboard();
+        asignarReglaRonda();
+
+        $btnNext.prop("disabled", true);
+        $btnRepeat.prop("disabled", true);
+        $btnReveal.prop("disabled", true);
+        mostrarVistaEscucha("Loading...", "sonar");
+
+        try {
+            cancionActual = await obtenerCancionRonda(rondaActual);
+            rondaActual++;
+            actualizarProgresoRonda();
+            mostrarVistaEscucha("3", "sonar");
+            $btnRepeat.prop("disabled", false);
+            $btnReveal.prop("disabled", false);
+            reproducirConCuentaAtras(duracionCorte, true);
+
+            if (rondaActual >= totalRondas) {
+                setTextoBotonPrincipal("NEW GAME");
+            } else {
+                setTextoBotonPrincipal("NEXT SONG");
+            }
+        } catch (err) {
+            $estadoJuego.text("Couldn't load track. Try again.");
+            setIconoAudio("parado");
+            if (rondaActual === 0) {
+                partidaIniciada = false;
+                setTextoBotonPrincipal("START");
+            }
+        } finally {
+            cargandoCancion = false;
+            $btnNext.prop("disabled", false);
+        }
+    }
+
+    $scoreLista.on("click", ".qz-score-item", function () {
+        marcarGanadorRonda(Number($(this).attr("data-jugador-id")));
+    });
+
+    $winnerGrid.on("click", ".soh-winner-item", function () {
+        if (timerAvanceWinner !== null) return;
+        var idJugador = Number($(this).attr("data-jugador-id"));
+        marcarGanadorRonda(idJugador);
+        pintarModalWinner();
+
+        timerAvanceWinner = setTimeout(function () {
+            timerAvanceWinner = null;
+            cerrarModalWinner();
+            lanzarSiguienteRonda();
+        }, 260);
+    });
+
+    $modalWinner.on("click", "[data-cerrar-modal]", function () {
+        cerrarModalWinner();
+    });
+
+    $(document).on("keydown", function (evento) {
+        if (evento.key === "Escape" && pendienteSiguienteRonda) {
+            cerrarModalWinner();
+        }
+    });
+
+    $btnRepeat.on("click", function () {
+        if ($(this).prop("disabled")) return;
+        reproducirConCuentaAtras(duracionCorte, false);
+    });
+
+    $btnReveal.on("click", function () {
+        if ($(this).prop("disabled")) return;
+        revelarCancion();
+    });
+
+    $btnNext.on("click", function () {
+        if ($(this).prop("disabled")) return;
+        if (partidaIniciada && estaRevelada && !pendienteSiguienteRonda && rondaActual < totalRondas) {
+            abrirModalWinner();
+            return;
+        }
+        lanzarSiguienteRonda();
+    });
+
+    $(window).on("pagehide", detenerAudio);
+    $(window).on("pageshow", function (evento) {
+        if (evento.originalEvent && evento.originalEvent.persisted) detenerAudio();
+    });
+
+    resetearReglaPorDefecto();
+    inicializarJugadores();
+    pintarScoreboard();
+    actualizarProgresoRonda();
+    setIconoAudio("parado");
+    setTextoBotonPrincipal("START");
+    $btnRepeat.prop("disabled", true);
+    $btnReveal.prop("disabled", true);
+});

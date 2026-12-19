@@ -5,6 +5,17 @@ $(function () {
     let jugadores = [];
     let rondasElegidas = 10;
 
+    function guardarRondasSipOrHit(numRondas) {
+        const rondas = Number(numRondas) || 10;
+        const configActual = JSON.parse(sessionStorage.getItem("siporhit_soh_config")) || {};
+        configActual.rondas = rondas;
+
+        sessionStorage.setItem("siporhit_rondas", String(rondas));
+        sessionStorage.setItem("siporhit_soh_rondas", String(rondas));
+        sessionStorage.setItem("siporhit_soh_config", JSON.stringify(configActual));
+        localStorage.setItem("siporhit_soh_rondas", String(rondas));
+    }
+
     // Seleccionar carita
     $(".lobby_carita").on("click", function () {
         $(".lobby_carita").removeClass("seleccionada");
@@ -68,7 +79,8 @@ $(function () {
     $(".lobby_ronda").on("click", function () {
         $(".lobby_ronda").removeClass("activa");
         $(this).addClass("activa");
-        rondasElegidas = $(this).data("rondas");
+        rondasElegidas = Number($(this).data("rondas")) || 10;
+        guardarRondasSipOrHit(rondasElegidas);
     });
 
     // Botón jugar
@@ -79,7 +91,6 @@ $(function () {
         }
 
         sessionStorage.setItem("siporhit_jugadores", JSON.stringify(jugadores));
-        sessionStorage.setItem("siporhit_rondas", rondasElegidas);
-
+        guardarRondasSipOrHit(rondasElegidas);
     });
 });
