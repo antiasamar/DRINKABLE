@@ -1,5 +1,18 @@
 // [MODALES FIN DE JUEGO]
 
+function abrirPodioFinJuego() {
+        partidaTerminada = true;
+        setTextoBotonPrincipal("NEW GAME");
+        if (window.DrinkableModales && typeof window.DrinkableModales.abrirPodio === "function") {
+            window.DrinkableModales.abrirPodio(jugadores, {
+                guardarMemoria: true,
+                sumarAlHistorico: true
+            });
+        } else {
+            resetearPartidaSipOrHit();
+        }
+    }
+    
 (function (window, $) {
     "use strict";
 

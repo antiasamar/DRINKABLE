@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP OR HIT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" href="media/favicon.png">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="cabecera__barra">
+            <a href="index.html" class="logo"><p>DRINKABLE</p></a>
+            <button type="button" class="menu-btn" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <nav class="menu">
+            <a href="quizzy.html">QUIZZY</a>
+            <a href="siporhit.html"><b>SIP OR HIT</b></a>
+            <a href="guessaholic.html">GUESSAHOLIC</a>
+            <a href="spillit.html">SPILL IT</a>
+        </nav>
+    </header>
+
+    <div id="soh_main">
+        <main class="qz-main">
+            <header class="qz-header">
+                <div class="qz-header-left">
+                    <img src="media/img/sip.png" alt="Sip or Hit" class="qz-header-avatar" id="qz-avatar-juego">
+                    <div class="qz-header-textos">
+                        <span class="qz-etiqueta" id="qz-info-partida">UP TO 6 PARTICIPANTS</span>
+                        <h1 class="qz-titulo">SIP OR HIT</h1>
+                        <p class="qz-subtitulo" id="qz-subtitulo-config">4-second audio clips. Fast guesses. Big sips.</p>
+                    </div>
+                </div>
+
+                <div class="qz-ronda-crono" aria-label="Round and timer">
+                    <svg class="qz-crono-svg" viewBox="0 0 120 120">
+                        <circle class="qz-crono-fondo" cx="60" cy="60" r="52"></circle>
+                        <circle class="qz-crono-progreso" id="qz-crono-circulo" cx="60" cy="60" r="52"></circle>
+                    </svg>
+                    <div class="qz-ronda-texto">
+                        <span id="qz-ronda-contador">0/10</span>
+                        <small id="qz-segundos-texto">4s</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="qz-grid soh-grid">
+                <section class="qz-columna-juego" aria-live="polite">
+                    <article class="qz-tarjeta soh-tarjeta" id="soh-tarjeta-juego">
+                        <div id="soh-cabecera-ronda" class="soh-cabecera-ronda">
+                            <h2 class="soh-titulo">Hit the button to hear the first snippet</h2>
+                            <p class="soh-subtitulo" id="soh-regla-ronda">Whoever wins the round gets 1 point and hands out 2 sips.</p>
+                            <p class="soh-categoria" id="soh-categoria">Category: <b>Spanish Pop</b></p>
+                        </div>
+
+                        <div id="soh-vista-escucha" class="soh-vista-escucha">
+                            <div class="soh-icono-audio" aria-hidden="true">
+                                <span id="soh-icono-estado" class="soh-icono-estado">
+                                    <i data-feather="music"></i>
+                                </span>
+                            </div>
+                            <p class="soh-estado" id="soh-estado-juego">Press START to begin</p>
+                        </div>
+
+                        <div id="soh-revelado" class="soh-revelado" hidden>
+                            <h2 class="soh-reveal-titulo">And the song is...</h2>
+                            <img id="soh-portada" class="soh-portada" src="" alt="Album cover">
+                            <p id="soh-titulo-cancion" class="soh-cancion"></p>
+                            <p id="soh-artista-cancion" class="soh-artista"></p>
+                        </div>
+
+                        <div class="soh-controles">
+                            <button type="button" id="soh-btn-repeat" class="soh-btn soh-btn--repeat" disabled>Repeat</button>
+                            <button type="button" id="soh-btn-reveal" class="soh-btn soh-btn--reveal" disabled>Reveal</button>
+                        </div>
+                    </article>
+
+                    <div class="qz-acciones">
+                        <button type="button" id="soh-btn-next" class="qz-btn-next soh-btn-next is-start">
+                            <span>START</span>
+                            <img src="media/img/Arrow 1.png" alt="">
+                        </button>
+                    </div>
+                </section>
+
+                <aside class="qz-score soh-score" aria-label="Scoreboard">
+                    <h2 class="qz-score-titulo">Score</h2>
+                    <div class="qz-score-box soh-score-box">
+                        <ul class="qz-score-lista" id="qz-score-lista"></ul>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- marquesinas -->
+    <div class="marquesinas_cruzadas">
+        <!-- marquesina1 -->
+        <div class="marquesina1">
+            <div class="marquesina1-track">
+                <div class="marquesina1-grupo">
+                    <span class="marquesina1-item">PICK A GAME</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">POUR A DRINK</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">PLAY SLOW</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">SIP FAST</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">PICK A GAME</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">POUR A DRINK</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">PICK A GAME</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">POUR A DRINK</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">PLAY SLOW</span>
+                    <span class="marquesina1-separador" aria-hidden="true">•</span>
+                    <span class="marquesina1-item">SIP FAST</span>
+                </div>
+
+                <div class="marquesina1-grupo" aria-hidden="true">
+                    <span class="marquesina1-item">PICK A GAME</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">POUR A DRINK</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">PLAY SLOW</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">SIP FAST</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">PICK A GAME</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">POUR A DRINK</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">PICK A GAME</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">POUR A DRINK</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">PLAY SLOW</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">SIP FAST</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">PICK A GAME</span>
+                    <span class="marquesina1-separador">•</span>
+                    <span class="marquesina1-item">POUR A DRINK</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- marquesina2 -->
+        <div class="marquesina2">
+            <div class="marquesina2-track">
+                <div class="marquesina2-grupo">
+                    <span class="marquesina2-item">LESS TALKING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">MORE PLAYING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">YOUR NIGHT STARTS HERE</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">DRINKABLE</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">LESS TALKING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">MORE PLAYING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">LESS TALKING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">MORE PLAYING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">YOUR NIGHT STARTS HERE</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">DRINKABLE</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">LESS TALKING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">MORE PLAYING</span>
+                    <span class="marquesina2-separador">•</span>
+                </div>
+
+                <div class="marquesina2-grupo">
+                    <span class="marquesina2-item">LESS TALKING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">MORE PLAYING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">YOUR NIGHT STARTS HERE</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">DRINKABLE</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">LESS TALKING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">MORE PLAYING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">LESS TALKING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">MORE PLAYING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">YOUR NIGHT STARTS HERE</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">DRINKABLE</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">LESS TALKING</span>
+                    <span class="marquesina2-separador">•</span>
+                    <span class="marquesina2-item">MORE PLAYING</span>
+                    <span class="marquesina2-separador">•</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="soh-winner-modal" class="soh-modal" role="dialog" aria-modal="true" aria-labelledby="soh-winner-titulo" hidden>
+        <div class="soh-modal__backdrop" data-cerrar-modal></div>
+        <div class="soh-modal__card">
+            <h2 id="soh-winner-titulo" class="soh-modal__titulo">And the winner is...</h2>
+            <div id="soh-winner-grid" class="soh-winner-grid"></div>
+            <button type="button" id="soh-winner-skip" class="soh-winner-skip">No winner / Skip round</button>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+        <!-- personajes -->
+        <div class="footer_personajes">
+            <div class="footer_personaje footer_personaje--azulin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/azulin.png" alt="Azulin">
+                </span>
+            </div>
+            <div class="footer_personaje footer_personaje--amarillin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/amarillin.png" alt="Amarillin">
+                </span>
+            </div>
+            <div class="footer_personaje footer_personaje--verdecin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/verdecin.png" alt="Verdecin">
+                </span>
+            </div>
+            <div class="footer_personaje footer_personaje--naranjin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/naranjin.png" alt="Naranjin">
+                </span>
+            </div>
+            <div class="footer_personaje footer_personaje--rosin" data-tooltip="Drag me">
+                <span class="footer_personaje-anim">
+                    <img src="media/img/personajes/rosin.png" alt="Rosin">
+                </span>
+            </div>
+        </div>
+
+        <!-- contenido -->
+        <div class="footer_contenedor">
+            <h2 class="footer_logo">DRINKABLE</h2>
+
+            <nav class="footer_nav">
+                <a href="quizzy.html">QUIZZY</a>
+                <a href="siporhit.html">SIP OR HIT</a>
+                <a href="guessaholic.html">GUESSAHOLIC</a>
+                <a href="spillit.html">SPILL IT</a>
+            </nav>
+
+            <div class="footer_newsletter">
+                <h3 class="footer_newsletter-titulo">Sign up for the newsletter</h3>
+
+                <form class="footer_form">
+                    <input type="text" class="footer_input" placeholder="Name" aria-label="Name" required>
+                    <input type="text" class="footer_input" placeholder="Surname" aria-label="Surname" required>
+                    <input type="email" class="footer_input" placeholder="Email" aria-label="Email" required>
+
+                    <label class="footer_checkbox-label">
+                        <input type="checkbox" class="footer_checkbox" required>
+                        <span class="footer_checkbox-custom"></span>
+                        <span>Accept the terms and conditions</span>
+                    </label>
+
+                    <button type="submit" class="footer_boton">SUBSCRIBE</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- legal -->
+        <div class="footer_bottom">
+            <span class="footer_copy">© Drinkable 2026</span>
+
+            <div class="footer_legales">
+                <a href="#">Terms and Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Legal notice</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal 1: Podio / Game Over -->
+     <div id="podio_soh">
+        <div class="qz-modal-backdrop" id="qz-modal-podio" aria-hidden="true">
+            <div class="qz-modal qz-modal--podio" role="dialog" aria-modal="true" aria-labelledby="qz-podio-titulo">
+                <button type="button" class="qz-modal-cerrar" id="qz-cerrar-podio" aria-label="Close modal">×</button>
+
+                <div class="qz-modal-cabecera">
+                    <span class="qz-badge-naranja" id="qz-podio-titulo">GAME OVER!</span>
+                    <h2 class="qz-modal-subtitulo-grande">THE PODIUM:</h2>
+                </div>
+
+                <div class="qz-podio-grid">
+                    <div class="qz-podio-escenario" id="qz-podio-escenario"></div>
+
+                    <aside class="qz-ranking-final-wrap" aria-label="Final ranking">
+                        <h3 class="qz-ranking-final-titulo">Final ranking</h3>
+                        <div class="qz-ranking-final-box">
+                            <ul class="qz-ranking-final-lista" id="qz-ranking-final-lista"></ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <div class="qz-modal-pie">
+                    <button type="button" class="qz-btn-play-another" id="qz-btn-play-another">
+                        PLAY ANOTHER GAME
+                        <span class="qz-flecha-larga" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal 2: Elegir siguiente juego -->
+        <div class="qz-modal-backdrop" id="qz-modal-juegos" aria-hidden="true">
+            <div class="qz-modal qz-modal--juegos" role="dialog" aria-modal="true" aria-labelledby="qz-juegos-titulo">
+                <button type="button" class="qz-modal-cerrar" id="qz-cerrar-juegos" aria-label="Close modal">×</button>
+
+                <div class="qz-modal-cabecera">
+                    <span class="qz-badge-amarillo" id="qz-juegos-titulo">PLAY ANOTHER GAME</span>
+                    <h2 class="qz-modal-aviso-carry">Your scores will carry over to the next game!</h2>
+                </div>
+
+                <div class="qz-juegos-lista">
+                    <button type="button" class="qz-juego-card qz-juego-card--sip" data-juego="siporhit.html">
+                        <img src="media/img/sip.png" alt="Sip or Hit" class="qz-juego-avatar">
+                        <div class="qz-juego-info">
+                            <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                            <strong class="qz-juego-nombre">SIP OR HIT</strong>
+                            <p class="qz-juego-desc">4-second audio clips. Fast guesses. Big sips.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="qz-juego-card qz-juego-card--guess" data-juego="guessaholic.html">
+                        <img src="media/img/guess.png" alt="Guessaholic" class="qz-juego-avatar">
+                        <div class="qz-juego-info">
+                            <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                            <strong class="qz-juego-nombre">GUESSAHOLIC</strong>
+                            <p class="qz-juego-desc">Interpret it correctly, otherwise, you drink.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="qz-juego-card qz-juego-card--spill" data-juego="spillit.html">
+                        <img src="media/img/spill.png" alt="Spill It" class="qz-juego-avatar">
+                        <div class="qz-juego-info">
+                            <span class="qz-juego-tag">UP TO 6 PARTICIPANTS</span>
+                            <strong class="qz-juego-nombre">SPILL IT</strong>
+                            <p class="qz-juego-desc">Answer honestly or take the challenge.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="qz-juego-card qz-juego-card--quizzy" data-juego="quizzy.html">
+                        <img src="media/img/quiz.png" alt="Quizzy" class="qz-juego-avatar">
+                        <div class="qz-juego-info">
+                            <span class="qz-juego-tag">UP TO 5 PARTICIPANTS</span>
+                            <strong class="qz-juego-nombre">QUIZZY</strong>
+                            <p class="qz-juego-desc">Pick your topics, beat the clock.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="js/lobby.js"></script>
+    <script src="js/modales_fin_juego.js"></script>
+    <script src="js/gamesoh.js"></script>
+    <script src="js/app.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>

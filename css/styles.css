@@ -1091,7 +1091,338 @@ b {
     background-color: var(--color-amarillo);
     box-shadow: -2px 4px 0px var(--color-texto);
 }
-/* ----------------------------------------------------------------------------------------------------------- */
+
+/* ---------- [SIP OR HIT GAME] ---------- */
+#soh_main .qz-header {
+    background-color: var(--color-l-azul);
+}
+
+#soh_main .qz-header-avatar {
+    background-color: var(--color-azul);
+}
+
+#soh_main .qz-crono-fondo {
+    fill: var(--color-azul);
+    stroke: rgba(29, 27, 26, 0.16);
+    stroke-width: 6;
+}
+
+#soh_main .soh-grid {
+    align-items: center;
+}
+
+#soh_main .soh-tarjeta {
+    background-color: var(--color-l-azul);
+    padding: 2.25rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#soh_main .soh-cabecera-ronda[hidden],
+#soh_main .soh-vista-escucha[hidden],
+#soh_main .soh-revelado[hidden] {
+    display: none;
+}
+
+#soh_main .soh-vista-escucha {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#soh_main .soh-titulo {
+    margin: 0 0 6px;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-texto);
+}
+
+#soh_main .soh-subtitulo {
+    margin: 0 0 14px;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 13px;
+    color: var(--color-texto);
+    opacity: 0.85;
+}
+
+#soh_main .soh-categoria {
+    margin: 0 0 22px;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 15px;
+    color: var(--color-texto);
+}
+
+#soh_main .soh-icono-audio {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-texto);
+}
+
+#soh_main .soh-icono-estado {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#soh_main .soh-icono-estado svg {
+    width: 56px !important;
+    height: 56px !important;
+    display: block;
+    margin: 0 auto;
+    stroke-width: 2.2;
+}
+
+#soh_main .soh-estado {
+    margin: 0 0 22px;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--color-texto);
+}
+
+#soh_main .soh-revelado {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+#soh_main .soh-reveal-titulo {
+    margin: 0 0 18px;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--color-texto);
+}
+
+#soh_main .soh-portada {
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid var(--color-texto);
+    margin-bottom: 16px;
+}
+
+#soh_main .soh-cancion {
+    margin: 0 0 4px;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-texto);
+}
+
+#soh_main .soh-artista {
+    margin: 0;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-texto);
+}
+
+#soh_main .soh-controles {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#soh_main .soh-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--color-texto);
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-texto);
+    cursor: pointer;
+    transition: var(--transicion);
+}
+
+#soh_main .soh-btn--repeat {
+    background-color: var(--color-azul);
+}
+
+#soh_main .soh-btn--reveal {
+    background-color: #0099E5;
+}
+
+#soh_main .soh-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+#soh_main .soh-btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+}
+
+#soh_main .soh-btn-next {
+    background-color: var(--color-azul);
+    color: var(--color-texto);
+    min-width: 260px;
+    justify-content: space-between;
+}
+
+#soh_main .soh-btn-next.is-start {
+    background-color: var(--color-amarillo);
+}
+
+#soh_main .soh-score {
+    padding-top: 0;
+}
+
+#soh_main .soh-score-box {
+    background-color: var(--color-azul);
+}
+
+#soh_main .qz-score-item {
+    cursor: pointer;
+}
+
+#soh_main .qz-score-item.ganador-ronda {
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 4px 8px;
+}
+
+.soh-winner-skip {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--color-texto, #1d1b1a);
+    background-color: transparent;
+    color: var(--color-texto, #1d1b1a);
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.soh-winner-skip:hover {
+    background-color: rgba(29, 27, 26, 0.08);
+    transform: translateY(-1px);
+}
+
+/* ---------- winner ---------- */
+.soh-modal[hidden] {
+    display: none;
+}
+
+.soh-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.soh-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(29, 27, 26, 0.45);
+    backdrop-filter: blur(2px);
+}
+
+.soh-modal__card {
+    position: relative;
+    z-index: 1;
+    width: min(560px, 100%);
+    background-color: var(--color-l-azul, #dff1fa);
+    border: 2px solid var(--color-texto, #1d1b1a);
+    border-radius: 28px;
+    box-shadow: -10px 9px 0 var(--color-texto, #1d1b1a);
+    padding: 24px 26px 26px;
+}
+
+.soh-modal__titulo {
+    margin: 0 0 18px;
+    text-align: center;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--color-texto, #1d1b1a);
+}
+
+.soh-winner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+}
+
+.soh-winner-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--color-texto, #1d1b1a);
+    background-color: var(--color-l-azul, #dff1fa);
+    color: var(--color-texto, #1d1b1a);
+    font-family: var(--fuente-subtitulos-body);
+    font-size: clamp(17px, 2.2vw, 24px);
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.soh-winner-item:hover {
+    transform: translateY(-2px);
+}
+
+.soh-winner-item.is-selected {
+    background-color: #ffe100;
+}
+
+.soh-winner-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-texto, #1d1b1a);
+    background-color: var(--color-azul, #9ad4f5);
+}
+
+.soh-winner-nombre {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .soh-modal__card {
+        padding: 20px 16px;
+        border-radius: 22px;
+        box-shadow: -7px 7px 0 var(--color-texto, #1d1b1a);
+    }
+
+    .soh-winner-grid {
+        grid-template-columns: 1fr;
+    }
+}
 /* ---------- [QUIZZY]---------- */
 
 #quizzy-cabecera {
@@ -3351,6 +3682,10 @@ body.qz-modal-abierta {
     background: var(--color-l-naranja);
 }
 
+#podio_soh .qz-modal--podio {
+    background: var(--color-l-azul);
+}
+
 .qz-modal--juegos {
     max-width: 640px;
     background: var(--color-l-amarillo);
@@ -3391,6 +3726,11 @@ body.qz-modal-abierta {
 
 .qz-badge-naranja {
     background: var(--color-naranja);
+    color: var(--color-texto);
+}
+
+#podio_soh .qz-badge-naranja {
+    background: var(--color-azul);
     color: var(--color-texto);
 }
 
@@ -3457,6 +3797,10 @@ body.qz-modal-abierta {
     white-space: nowrap;
 }
 
+#podio_soh .qz-podio-nombre {
+    background: var(--color-l-azul);
+}
+
 .qz-podio-nombre > span {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3484,6 +3828,10 @@ body.qz-modal-abierta {
     gap: 8px;
 }
 
+#podio_soh .qz-podio-escalon {
+    background: var(--color-azul);
+    color: var(--color-l-azul);
+}
 
 
 .qz-podio-columna--1 .qz-podio-escalon {
@@ -3532,6 +3880,11 @@ body.qz-modal-abierta {
     border: 1px solid var(--color-texto);
     background: var(--color-naranja);
 }
+
+#podio_soh .qz-ranking-final-box {
+    background: var(--color-azul);
+}
+
 
 .qz-ranking-final-lista {
     list-style: none;
