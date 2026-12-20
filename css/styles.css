@@ -3003,10 +3003,7 @@ b {
     transform: translateY(-2px);
 }
 
-.si-btn-respuesta.seleccionado {
-    outline: 2px solid var(--color-texto);
-    transform: scale(1.02);
-}
+
 
 .si-btn-respuesta.no-seleccionado, .ga-btn-estado.no-seleccionado {
     opacity: 0.45;
