@@ -90,7 +90,7 @@ $(function () {
 
     var $circuloCrono = $("#ga-crono-circulo");
     var $contadorRonda = $("#qz-ronda-contador");
-    var $textoSegundos = $("#ga-segundos-texto");
+    var $textoSegundos = $("#ga-segundos-texto, #qz-segundos-texto");
     var $turnoAvatar = $("#ga-turno-avatar");
     var $turnoNombre = $("#ga-turno-nombre");
     var $categoria = $("#ga-categoria");
@@ -226,7 +226,7 @@ $(function () {
 
         var paso = 0.2;
         intervaloCrono = setInterval(function () {
-            tiempoRestante -= paso;
+            tiempoRestante = tiempoRestante - paso;
             if (tiempoRestante <= 0) {
                 tiempoRestante = 0;
                 actualizarBordeCrono();
@@ -461,7 +461,10 @@ $(function () {
         }
     });
 
-    $(window).on("pagehide", detenerCrono);
+    $(window).on("pagehide", function () {
+        detenerCrono();
+    });
+
     $(window).on("pageshow", function (evento) {
         if (evento.originalEvent && evento.originalEvent.persisted) {
             detenerCrono();
