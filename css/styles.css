@@ -2669,6 +2669,103 @@ b {
     color: var(--color-texto);
 }
 
+/* ---------- responsive spill it --------- */
+
+@media (max-width: 860px) {
+
+    .si-main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .si-grid {
+        grid-template-columns: 1fr;
+        align-self: center;
+    }
+
+    .si-grid > .si-columna-juego {
+        width: 90vw;
+        justify-content: center;
+    }
+
+    .si-score-box {
+        margin-top: 0;
+    }
+
+    aside.si-score {
+        padding-top: 0.5rem;
+    }
+}
+
+@media (max-width: 768px){
+
+    .si-header {
+        padding: 1rem;
+    }
+
+    .si-titulo {
+        font-size: 3rem;
+    }
+
+    .si-etiqueta {
+        font-size: var(--tamano-minitext);
+    }
+
+    .si-subtitulo {
+        font-size: var(--tamano-minitext);
+    }
+
+    .si-ronda-crono {
+        max-width: 120px;
+    }
+
+    .si-ronda-contador {
+        font-size: 1.5rem;
+    }
+
+    .si-grid > .si-columna-juego {
+        max-width: 90vw;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #si-btn-siguiente > img {
+        display: none;
+    }
+
+    .si-pregunta {
+        font-size: var(--tamano-body);
+    }
+
+    .si-pregunta-respuestas {
+        gap: 0.65rem;
+    }
+
+    .si-btn-respuesta {
+        font-size: 14px;
+        letter-spacing: 0.01em;
+        padding: 0.65rem 0.75rem;
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .si-header-avatar {
+        display: none;
+    }
+
+    .si-pregunta-respuestas {
+        gap: 0.45rem;
+    }
+
+    .si-btn-respuesta {
+        font-size: 12px;
+        padding: 0.5rem 0.55rem;
+        border-radius: 8px;
+    }
+}
+
 /* ----------------------------------------------------------------------------------------------------------- */
 /* ---------- [MEDIAQUERYS] --------- */
 
