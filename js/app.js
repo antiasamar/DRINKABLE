@@ -1,3 +1,10 @@
+// INICIALIZAR AOS 
+AOS.init({
+   duration: 2000, 
+   offset: 200, 
+   once: true, 
+});
+
 // [MENU RESPONSIVE]
 $(".menu-btn").on("click", function () {
     $(".menu").slideToggle();
@@ -161,3 +168,4 @@ $(function () {
         }
     });
 });
+
