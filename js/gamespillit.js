@@ -5,8 +5,10 @@ $(function () {
     var maxRondasPermitidas = 20;
     var duracionCrono = 20;
     var puntosPorAcierto = 10;
-    var concurrenciaFetch = 3;
+    var concurrenciaFetch = 1;
+    var cooldownApiMs = 120000;
     var apiBase = "https://api.truthordarebot.xyz/v1";
+    var claveCachePreguntas = "spillit_cache_preguntas_v1";
 
     var iconosPodioPng = {
         primero: "media/podio/trofeorosa.png",
@@ -36,6 +38,7 @@ $(function () {
         "use strict";
 
         var CLAVE_ACUMULADOS = "siporhit_jugadores_acumulados";
+        var disparadorAnterior = null;
 
         var ICONOS_PODIO_DEFECTO = {
             primero: "media/podio/trofeorosa.png",
@@ -208,32 +211,71 @@ $(function () {
             $("body").toggleClass("si-modal-abierta", abierta).toggleClass("qz-modal-abierta", abierta);
         }
 
+        function enfocarPrimerControlModal($el) {
+            var $objetivo = $el.find("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")
+                .filter(":visible")
+                .first();
+            if ($objetivo.length) {
+                $objetivo.trigger("focus");
+            }
+        }
+
+        function liberarFocoDeModal($el) {
+            var activo = document.activeElement;
+            if (!activo || !$el || !$el.length) return;
+            if (!$el[0].contains(activo)) return;
+
+            if (typeof activo.blur === "function") {
+                activo.blur();
+            }
+
+            if (disparadorAnterior && document.contains(disparadorAnterior) && !$el[0].contains(disparadorAnterior)) {
+                if (typeof disparadorAnterior.focus === "function") {
+                    disparadorAnterior.focus();
+                    return;
+                }
+            }
+
+            var $fallback = $("#si-btn-siguiente:visible, #qz-btn-siguiente:visible, #si-btn-truth:visible, #si-btn-dare:visible").first();
+            if ($fallback.length) {
+                $fallback.trigger("focus");
+            }
+        }
+
         function abrirModal($el) {
             if (!$el || !$el.length) return;
-            $el.addClass("is-open").attr("aria-hidden", "false");
+            if (!hayModalAbierta() && document.activeElement && !$el[0].contains(document.activeElement)) {
+                disparadorAnterior = document.activeElement;
+            }
+            $el[0].inert = false;
+            $el.removeAttr("inert").addClass("is-open").attr("aria-hidden", "false");
             sincronizarBloqueoScroll();
+            enfocarPrimerControlModal($el);
         }
 
         function cerrarModal($el) {
             if (!$el || !$el.length) return;
-            $el.removeClass("is-open").attr("aria-hidden", "true");
+            liberarFocoDeModal($el);
+            $el.removeClass("is-open").attr("aria-hidden", "true").attr("inert", "");
+            $el[0].inert = true;
             sincronizarBloqueoScroll();
         }
 
         function enlazarEventos() {
             $("#si-cerrar-podio, #qz-cerrar-podio").on("click", function () {
-                cerrarModal($("#si-modal-podio, #qz-modal-podio"));
+                cerrarModal($(this).closest("#si-modal-podio, #qz-modal-podio"));
             });
 
             $("#si-btn-play-another, #qz-btn-play-another").on("click", function () {
                 var $podioActual = $(this).closest("#si-modal-podio, #qz-modal-podio");
                 var esSi = $podioActual.attr("id") === "si-modal-podio";
-                abrirModal(esSi ? $("#si-modal-juegos") : $("#qz-modal-juegos"));
+                var $siguienteModal = esSi ? $("#si-modal-juegos") : $("#qz-modal-juegos");
+                abrirModal($siguienteModal);
                 cerrarModal($podioActual);
             });
 
             $("#si-cerrar-juegos, #qz-cerrar-juegos").on("click", function () {
-                cerrarModal($("#si-modal-juegos, #qz-modal-juegos"));
+                cerrarModal($(this).closest("#si-modal-juegos, #qz-modal-juegos"));
             });
 
             $("#si-modal-podio, #si-modal-juegos, #qz-modal-podio, #qz-modal-juegos").on("click", function (e) {
@@ -242,7 +284,7 @@ $(function () {
                 }
             });
 
-            $("#si-modal-juegos, #qz-modal-juegos").on("click", ".si-juego-card, .si-juego-card", function () {
+            $("#si-modal-juegos, #qz-modal-juegos").on("click", ".si-juego-card", function () {
                 var destino = $(this).attr("data-juego");
                 if (destino) {
                     window.location.href = destino;
@@ -277,7 +319,7 @@ $(function () {
                 cerrarModal($modalJuegos);
             },
             cerrarTodo: function () {
-                cerrarModal($("#si-modal-podio, #si-modal-juegos, #qz-modal-podio, #qz-modal-juegos"));
+                cerrarModal($("#si-modal-podio.is-open, #si-modal-juegos.is-open, #qz-modal-podio.is-open, #qz-modal-juegos.is-open"));
             }
         };
 
@@ -306,9 +348,29 @@ $(function () {
     var timeoutGiro = null;
     var timeoutModalFin = null;
 
+    var apiBloqueadaHasta = 0;
     var poolPreguntas = { truth: [], dare: [] };
     var vistasPreguntas = { truth: new Set(), dare: new Set() };
     var precargaEnCurso = false;
+
+    function leerCachePreguntas() {
+        try {
+            var raw = sessionStorage.getItem(claveCachePreguntas);
+            var parsed = raw ? JSON.parse(raw) : null;
+            if (parsed && Array.isArray(parsed.truth) && Array.isArray(parsed.dare)) {
+                return parsed;
+            }
+        } catch (e) {}
+        return { truth: [], dare: [] };
+    }
+
+    function guardarCachePreguntas(cache) {
+        try {
+            sessionStorage.setItem(claveCachePreguntas, JSON.stringify(cache));
+        } catch (e) {}
+    }
+
+    var cachePreguntas = leerCachePreguntas();
 
     var $infoPartida = $("#si-info-partida");
     var $circuloCrono = $("#si-crono-circulo");
@@ -396,17 +458,25 @@ $(function () {
     }
 
     function pintarScoreboard() {
-        var ranking = jugadores.slice().sort(function (a, b) {
+        var ranking = jugadores.map(function (jugador, indiceOriginal) {
+            return {
+                id: jugador.id,
+                indiceOriginal: indiceOriginal,
+                nombre: jugador.nombre,
+                img: jugador.img,
+                puntos: jugador.puntos
+            };
+        }).sort(function (a, b) {
             if (b.puntos !== a.puntos) {
                 return b.puntos - a.puntos;
             }
-            return a.id - b.id;
+            return a.indiceOriginal - b.indiceOriginal;
         });
 
         var html = "";
         for (var i = 0; i < ranking.length; i++) {
             var j = ranking[i];
-            var claseActiva = (!partidaTerminada && j.id === turnoDentroDeRonda) ? " activo" : "";
+            var claseActiva = (!partidaTerminada && j.indiceOriginal === turnoDentroDeRonda) ? " activo" : "";
             html = html +
                 "<li class='si-score-item" + claseActiva + "'>" +
                     "<div class='si-score-jugador'>" +
@@ -493,30 +563,62 @@ $(function () {
         }
     }
 
+    function obtenerFallbackUnico(endpoint) {
+        var base = fallbackPreguntas[endpoint] || [];
+        var extra = cachePreguntas[endpoint] || [];
+        var combinada = base.concat(extra);
+        var noVistas = combinada.filter(function (q) {
+            return !vistasPreguntas[endpoint].has(q);
+        });
+        var fuente = noVistas.length > 0 ? noVistas : combinada;
+        if (!fuente.length) return "Take a risk!";
+        var elegida = fuente[Math.floor(Math.random() * fuente.length)];
+        vistasPreguntas[endpoint].add(elegida);
+        return elegida;
+    }
+
     async function fetchUnaPregunta(endpoint) {
+        if (Date.now() < apiBloqueadaHasta) {
+            return obtenerFallbackUnico(endpoint);
+        }
+
         var controller = new AbortController();
         var timeoutId = setTimeout(function () { controller.abort(); }, 4500);
         try {
             var respuesta = await fetch(apiBase + "/" + endpoint + "?rating=pg13", {
                 signal: controller.signal
             });
+
+            if (respuesta.status === 429) {
+                apiBloqueadaHasta = Date.now() + cooldownApiMs;
+                return obtenerFallbackUnico(endpoint);
+            }
+
             if (!respuesta.ok) throw new Error("HTTP " + respuesta.status);
             var datos = await respuesta.json();
             if (datos && typeof datos.question === "string" && datos.question.trim()) {
-                return datos.question.trim();
+                var pregunta = datos.question.trim();
+                if (cachePreguntas[endpoint].indexOf(pregunta) === -1) {
+                    cachePreguntas[endpoint].push(pregunta);
+                    guardarCachePreguntas(cachePreguntas);
+                }
+                return pregunta;
             }
             throw new Error("Sin campo question");
         } catch (err) {
-            var lista = fallbackPreguntas[endpoint];
-            return lista[Math.floor(Math.random() * lista.length)];
+            apiBloqueadaHasta = Date.now() + cooldownApiMs;
+            return obtenerFallbackUnico(endpoint);
         } finally {
             clearTimeout(timeoutId);
         }
     }
 
     function calcularLlamadasPendientes() {
+        if (Date.now() < apiBloqueadaHasta) {
+            return { truth: 0, dare: 0 };
+        }
         var turnosRestantes = Math.max(0, calcularTotalTurnos() - turnoGlobal + 1);
-        var objetivoPorTipo = Math.min(Math.max(Math.ceil(turnosRestantes / 2), 2), 25);
+        var objetivoPorTipo = Math.min(Math.max(Math.ceil(turnosRestantes / 4), 1), 4);
         return {
             truth: Math.max(0, objetivoPorTipo - poolPreguntas.truth.length),
             dare: Math.max(0, objetivoPorTipo - poolPreguntas.dare.length)
@@ -524,7 +626,7 @@ $(function () {
     }
 
     async function precargarPreguntasCalculadas() {
-        if (precargaEnCurso) return;
+        if (precargaEnCurso || Date.now() < apiBloqueadaHasta) return;
         precargaEnCurso = true;
 
         try {
@@ -534,6 +636,7 @@ $(function () {
             for (var d = 0; d < pendientes.dare; d++) cola.push("dare");
 
             for (var i = 0; i < cola.length; i += concurrenciaFetch) {
+                if (Date.now() < apiBloqueadaHasta) break;
                 var lote = cola.slice(i, i + concurrenciaFetch);
                 var resultados = await Promise.all(
                     lote.map(async function (endpoint) {
@@ -560,6 +663,9 @@ $(function () {
             var pregunta = poolPreguntas[endpoint].shift();
             precargarPreguntasCalculadas();
             return pregunta;
+        }
+        if (Date.now() < apiBloqueadaHasta) {
+            return obtenerFallbackUnico(endpoint);
         }
         var nueva = await fetchUnaPregunta(endpoint);
         precargarPreguntasCalculadas();
