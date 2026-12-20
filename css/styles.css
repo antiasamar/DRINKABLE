@@ -157,6 +157,8 @@ b {
 
 .hero_contenedor {
     display: flex;
+    flex-direction: row;
+    /* align-items: center; */
     height: 70vh;
 }
 
@@ -184,6 +186,8 @@ b {
 .hero_personajes {
     flex: 1;
     position: relative;
+    /* top: -17vw; */
+    /* right: 0vw; */
 }
 
 .hero_personaje {
@@ -499,7 +503,7 @@ b {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 2rem;
+    gap: 1rem;
 }
 
 .disclaimer-text > h2 {
@@ -519,14 +523,14 @@ b {
 
 .disclaimer-text > div > p {
     font-family: var(--fuente-subtitulos-body);
-    font-size: 20px;
+    font-size: var(--tamano-body);
     font-weight: var(--weigh-light);
     width: 80%;
 }
 
 .disclaimer-text > div > h3 {
     font-family: var(--fuente-subtitulos-body);
-    font-size: var(--tamano-subtitulo);
+    font-size: 1.5rem;
 }
 
 .disclaimer-button {
@@ -1667,8 +1671,6 @@ b {
 }
 
 
-
-
 .ga-btn-next {
     background-color: var(--color-verde);
 }
@@ -1701,6 +1703,8 @@ b {
 .ga-modal--podio .qz-ranking-final-box {
     background: var(--color-verde);
 }
+
+/* responsive guessaholic  */
 
 @media (max-width: 600px) {
     #guessaholic .base_cabecera {
@@ -2909,6 +2913,14 @@ b {
 
 /* ----------[RESPONSIVE HOME] ------------------------------------------------------------- */
 
+@media (max-width: 1205px) {
+    .hero_contenedor {
+        flex-direction: column;
+    }
+
+}
+
+
 @media (min-width: 768px) {
     .cabecera,
     .cabecera_normal {
@@ -3085,6 +3097,19 @@ b {
 }
 
 @media (max-width: 680px) {
+
+    .hero_texto h1 {
+        font-size: 90px;
+    }
+
+    .hero_texto p {
+        font-size: 16px;
+    }
+
+     .hero_texto .hero_descripcion {
+        margin-top: -20px;
+    }
+
     .lobby_box {
         padding: 1.25rem;
     }
@@ -3168,6 +3193,19 @@ b {
 }
 
 @media (max-width: 460px) {
+
+    .hero_texto h1 {
+        font-size: 60px;
+    }
+
+    .hero_texto p {
+        font-size: 14px;
+    }
+
+    .hero_texto .hero_descripcion {
+        margin-top: -8px;
+    }
+
     #creators {
         padding: 1.25rem 1rem 3rem;
     }
@@ -3192,7 +3230,7 @@ b {
 
 @media (max-width: 700px) {
     .disclaimer-text > h1 {
-        font-size: 2rem;
+        font-size: 1.5rem;
         line-height: 1.15;
     }
 }
