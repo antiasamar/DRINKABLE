@@ -504,7 +504,7 @@ b {
     margin: 1rem auto 4rem;
     padding: 2.5rem;
     box-sizing: border;
-    min-height: 50vh;
+    min-height: 50%;
     border-radius: 16px;
     border: 1px solid var(--color-texto);
     
@@ -627,7 +627,7 @@ b {
 }
 
 .creators-card > img {
-    width: 70%;
+    width: 60%;
     height: auto;
     align-self: center;
     margin-bottom: 1rem;
@@ -664,7 +664,7 @@ b {
     cursor: pointer;
     transition: transform var(--transicion), box-shadow var(--transicion);
     align-self: center;
-    margin: 2rem;
+    margin: 1rem;
 }
 
 
@@ -3502,6 +3502,10 @@ b {
 
     .footer_personajes {
         gap: 0.5rem;
+    }
+
+    .footer_personaje--verdecin {
+        display: none;
     }
 
     .footer_personaje {
