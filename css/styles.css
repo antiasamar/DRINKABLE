@@ -19,6 +19,8 @@
     --color-azul: #7ED0F4;
     --color-l-azul: #E0F3FC;
     --color-texto: #12181B;
+    --color-right: #00D966;
+    --color-wrong: #F84D4D;
 
     --fuente-titulos: futura;
     --fuente-subtitulos-body: "Sora", sans-serif;
@@ -1628,6 +1630,136 @@ b {
 #guessaholic_lobby > a > .base_boton {
     background-color: var(--color-verde);
 }
+
+/* --- game --- */
+
+/* ---------- [GUESSAHOLIC GAME]---------- */
+
+.ga-header {
+    background-color: var(--color-l-verde);
+}
+
+.ga-header-avatar {
+    background-color: var(--color-verde);
+}
+
+.ga-crono-fondo {
+    fill: var(--color-verde);
+}
+
+.ga-tarjeta {
+    background-color: var(--color-l-verde);
+}
+
+.ga-categoria-pill {
+    background-color: var(--color-verde);
+}
+
+
+.ga-acciones-ronda {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.ga-btn-estado {
+    border: 1px solid var(--color-texto);
+    border-radius: 14px;
+    padding: 15px 16px;
+    font-family: var(--fuente-subtitulos-body);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-texto);
+    cursor: pointer;
+    transition: var(--transicion);
+}
+
+.ga-btn-estado:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.ga-btn-estado:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.ga-btn-estado--ok {
+    background-color: var(--color-right);
+}
+
+.ga-btn-estado--sip {
+    background-color: var(--color-wrong);
+}
+
+.ga-btn-next {
+    background-color: var(--color-verde);
+}
+
+.ga-score-box {
+    background-color: var(--color-verde);
+}
+
+.ga-modal--podio {
+    background: var(--color-l-verde);
+}
+
+#guessaholic-game  .qz-podio-titulo .ga-badge-podio {
+    background: var(--color-verde);
+    color: var(--color-texto);
+}
+
+.ga-badge-podio {
+    background: var(--color-verde);
+}
+
+.ga-ranking-final-box {
+    background: var(--color-verde);
+}
+
+.ga-modal--podio .qz-podio-nombre {
+    background: var(--color-l-verde);
+}
+
+.ga-modal--podio .qz-podio-escalon {
+    background: var(--color-verde);
+    color: var(--color-l-verde);
+}
+
+@media (max-width: 600px) {
+    #guessaholic .base_cabecera {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .ga-acciones-ronda {
+        grid-template-columns: 1fr;
+    }
+
+    #ga-btn-siguiente > img {
+        display: none;
+    }
+}
+
+@media (max-width: 580px) {
+    .ga-header-avatar {
+        display: none;
+    }
+}
+
+@media (max-width: 450px) {
+    .texto-responsive {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    }
+}
+
 
 
 
