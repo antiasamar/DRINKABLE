@@ -1995,6 +1995,14 @@ b {
 
 /* GUESSAHOLIC */
 
+/* --- marquesinas ---  */
+
+.pagina-guessaholic .marquesina1 {
+    background-color: var(--color-azul);
+}
+
+
+
 /* --- contenedor ---  */
 
 #guessaholic-cabecera, #cabecera-guessaholic {
