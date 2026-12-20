@@ -2100,6 +2100,8 @@ b {
     background-color: var(--color-amarillo);
 }
 
+/* MARQUESINAS */
+
 .pagina-spillit .marquesina1 {
     background-color: var(--color-azul);
 }
@@ -2601,6 +2603,70 @@ b {
     height: 1em;
     object-fit: contain;
     display: block;
+}
+
+/* ---------- MODALES SPILL IT --------- */
+.pagina-spillit .qz-modal--podio {
+    background: var(--color-l-rosa);
+}
+
+.pagina-spillit .qz-modal--podio {
+    background: var(--color-l-rosa);
+}
+
+
+.pagina-spillit .qz-podio-nombre {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 6px 14px 6px 8px;
+    border-radius: 16px;
+    border: 1px solid var(--color-texto);
+    background: var(--color-l-rosa);
+    color: var(--color-texto);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pagina-spillit .qz-podio-escalon {
+    width: 100%;
+    padding: 16px 14px;
+    border-radius: 18px;
+    background: var(--color-rosa);
+    color: var(--color-l-rosa);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pagina-spillit .qz-ranking-final-box {
+    padding: 22px 20px;
+    border-radius: 28px;
+    border: 1px solid var(--color-texto);
+    background: var(--color-rosa);
+}
+
+.pagina-spillit .qz-juego-card--quizzy {
+    background: var(--color-l-rosa);
+}
+
+.qz-badge-rosa,
+.qz-badge-amarillo {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+.qz-badge-rosa {
+    background: var(--color-rosa);
+    color: var(--color-texto);
 }
 
 /* ----------------------------------------------------------------------------------------------------------- */

@@ -31,8 +31,274 @@ $(function () {
         ]
     };
 
+    // [MODALES FIN DE JUEGO]
+    var DrinkableModales = (function (window, $) {
+        "use strict";
+
+        var CLAVE_ACUMULADOS = "siporhit_jugadores_acumulados";
+
+        var ICONOS_PODIO_DEFECTO = {
+            primero: "media/podio/trofeorosa.png",
+            segundo: "media/podio/estrellarosa.png",
+            tercero: "media/podio/llamarosa.png"
+        };
+
+        var ICONOS_RANKING_DEFECTO = {
+            primero: "media/podio/trofeorosa.png",
+            segundo: "media/podio/estrellarosa.png",
+            tercero: "media/podio/llamarosa.png"
+        };
+
+        function resolverPrefijo(prefijoForzado) {
+            if (prefijoForzado === "si" || prefijoForzado === "qz") {
+                return prefijoForzado;
+            }
+            return $("#si-modal-podio").length ? "si" : "qz";
+        }
+
+        function escaparHtml(texto) {
+            return String(texto || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function ordenarJugadores(lista) {
+            return (lista || []).slice().sort(function (a, b) {
+                var pa = Number(a.puntos) || 0;
+                var pb = Number(b.puntos) || 0;
+                if (pb !== pa) {
+                    return pb - pa;
+                }
+                return (Number(a.id) || 0) - (Number(b.id) || 0);
+            });
+        }
+
+        function leerAcumulados() {
+            try {
+                var raw = sessionStorage.getItem(CLAVE_ACUMULADOS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function guardarAcumulados(ranking, sumarAlHistorico) {
+            var actual = leerAcumulados();
+            var mapa = {};
+            var i, item, clave;
+
+            for (i = 0; i < actual.length; i++) {
+                item = actual[i];
+                clave = String(item.nombre || "").toLowerCase();
+                mapa[clave] = {
+                    nombre: item.nombre,
+                    img: item.img,
+                    puntos: Number(item.puntos) || 0
+                };
+            }
+
+            for (i = 0; i < ranking.length; i++) {
+                item = ranking[i];
+                clave = String(item.nombre || "").toLowerCase();
+                var pts = Number(item.puntos) || 0;
+                if (sumarAlHistorico && mapa[clave]) {
+                    mapa[clave].puntos += pts;
+                    mapa[clave].img = item.img || mapa[clave].img;
+                } else {
+                    mapa[clave] = {
+                        nombre: item.nombre,
+                        img: item.img,
+                        puntos: pts
+                    };
+                }
+            }
+
+            var salida = [];
+            for (clave in mapa) {
+                if (Object.prototype.hasOwnProperty.call(mapa, clave)) {
+                    salida.push(mapa[clave]);
+                }
+            }
+
+            try {
+                sessionStorage.setItem(CLAVE_ACUMULADOS, JSON.stringify(salida));
+            } catch (e) {
+                // Ignorar si sessionStorage no está disponible
+            }
+        }
+
+        function iconoPorPosicion(pos, mapa, puntos) {
+            if (!puntos || puntos <= 0) {
+                return "";
+            }
+            if (pos === 0) return mapa.primero;
+            if (pos === 1) return mapa.segundo;
+            if (pos === 2) return mapa.tercero;
+            return "";
+        }
+
+        function pintarContenido(prefijo, ranking, iconosPodio, iconosRanking) {
+            var $escenario = $("#" + prefijo + "-podio-escenario");
+            var $lista = $("#" + prefijo + "-ranking-final-lista");
+
+            if (!$escenario.length && $("#qz-podio-escenario").length) {
+                prefijo = "qz";
+                $escenario = $("#qz-podio-escenario");
+                $lista = $("#qz-ranking-final-lista");
+            }
+
+            var ordenVisual = [
+                { idx: 1, clase: prefijo + "-podio-columna--2", label: "2nd" },
+                { idx: 0, clase: prefijo + "-podio-columna--1", label: "1st" },
+                { idx: 2, clase: prefijo + "-podio-columna--3", label: "3rd" }
+            ];
+
+            var htmlPodio = "";
+            for (var i = 0; i < ordenVisual.length; i++) {
+                var slot = ordenVisual[i];
+                var jugador = ranking[slot.idx];
+                if (!jugador) continue;
+                var pts = Number(jugador.puntos) || 0;
+                var rutaIcono = iconoPorPosicion(slot.idx, iconosPodio, pts);
+                var imgIcono = rutaIcono
+                    ? "<img src='" + escaparHtml(rutaIcono) + "' alt='" + slot.label + "'>"
+                    : "<span>" + slot.label + "</span>";
+
+                htmlPodio +=
+                    "<div class='" + prefijo + "-podio-columna " + slot.clase + "'>" +
+                        "<span class='" + prefijo + "-podio-nombre'>" +
+                            "<img src='" + escaparHtml(jugador.img) + "' alt='" + escaparHtml(jugador.nombre) + "' class='" + prefijo + "-podio-avatar'>" +
+                            "<span>" + escaparHtml(jugador.nombre) + "</span>" +
+                        "</span>" +
+                        "<div class='" + prefijo + "-podio-escalon'>" +
+                            imgIcono +
+                            "<span class='" + prefijo + "-podio-puntos'>" + pts + " pts</span>" +
+                        "</div>" +
+                    "</div>";
+            }
+            $escenario.html(htmlPodio);
+
+            var htmlRanking = "";
+            for (var r = 0; r < ranking.length; r++) {
+                var j = ranking[r];
+                var ptsRank = Number(j.puntos) || 0;
+                var rutaRank = iconoPorPosicion(r, iconosRanking, ptsRank);
+                var medallaHtml = rutaRank
+                    ? "<img src='" + escaparHtml(rutaRank) + "' alt='Rank " + (r + 1) + "'>"
+                    : "<span>#" + (r + 1) + "</span>";
+
+                htmlRanking +=
+                    "<li class='" + prefijo + "-ranking-final-item'>" +
+                        "<div class='" + prefijo + "-ranking-final-izq'>" +
+                            "<strong>" + (r + 1) + ".</strong>" +
+                            "<img src='" + escaparHtml(j.img) + "' alt='" + escaparHtml(j.nombre) + "' class='" + prefijo + "-ranking-final-avatar'>" +
+                            "<span>" + escaparHtml(j.nombre) + "</span>" +
+                        "</div>" +
+                        "<div class='" + prefijo + "-ranking-final-der'>" +
+                            "<span>" + ptsRank + "</span>" +
+                            medallaHtml +
+                        "</div>" +
+                    "</li>";
+            }
+            $lista.html(htmlRanking);
+        }
+
+        function hayModalAbierta() {
+            return $("#si-modal-podio.is-open, #si-modal-juegos.is-open, #qz-modal-podio.is-open, #qz-modal-juegos.is-open").length > 0;
+        }
+
+        function sincronizarBloqueoScroll() {
+            var abierta = hayModalAbierta();
+            $("body").toggleClass("si-modal-abierta", abierta).toggleClass("qz-modal-abierta", abierta);
+        }
+
+        function abrirModal($el) {
+            if (!$el || !$el.length) return;
+            $el.addClass("is-open").attr("aria-hidden", "false");
+            sincronizarBloqueoScroll();
+        }
+
+        function cerrarModal($el) {
+            if (!$el || !$el.length) return;
+            $el.removeClass("is-open").attr("aria-hidden", "true");
+            sincronizarBloqueoScroll();
+        }
+
+        function enlazarEventos() {
+            $("#si-cerrar-podio, #qz-cerrar-podio").on("click", function () {
+                cerrarModal($("#si-modal-podio, #qz-modal-podio"));
+            });
+
+            $("#si-btn-play-another, #qz-btn-play-another").on("click", function () {
+                var $podioActual = $(this).closest("#si-modal-podio, #qz-modal-podio");
+                var esSi = $podioActual.attr("id") === "si-modal-podio";
+                abrirModal(esSi ? $("#si-modal-juegos") : $("#qz-modal-juegos"));
+                cerrarModal($podioActual);
+            });
+
+            $("#si-cerrar-juegos, #qz-cerrar-juegos").on("click", function () {
+                cerrarModal($("#si-modal-juegos, #qz-modal-juegos"));
+            });
+
+            $("#si-modal-podio, #si-modal-juegos, #qz-modal-podio, #qz-modal-juegos").on("click", function (e) {
+                if (e.target === this) {
+                    cerrarModal($(this));
+                }
+            });
+
+            $("#si-modal-juegos, #qz-modal-juegos").on("click", ".si-juego-card, .qz-juego-card", function () {
+                var destino = $(this).attr("data-juego");
+                if (destino) {
+                    window.location.href = destino;
+                }
+            });
+        }
+
+        $(enlazarEventos);
+
+        var api = {
+            abrirPodio: function (listaJugadores, opciones) {
+                var opts = opciones || {};
+                var prefijo = resolverPrefijo(opts.prefijo);
+                var ranking = ordenarJugadores(listaJugadores);
+                var iconosPodio = $.extend({}, ICONOS_PODIO_DEFECTO, opts.iconosPodio || {});
+                var iconosRanking = $.extend({}, ICONOS_RANKING_DEFECTO, opts.iconosRanking || {});
+
+                if (opts.guardarMemoria !== false) {
+                    guardarAcumulados(ranking, Boolean(opts.sumarAlHistorico));
+                }
+
+                pintarContenido(prefijo, ranking, iconosPodio, iconosRanking);
+
+                var $modalPodio = $("#" + prefijo + "-modal-podio");
+                var $modalJuegos = $("#" + prefijo + "-modal-juegos");
+                if (!$modalPodio.length) {
+                    $modalPodio = $("#qz-modal-podio");
+                    $modalJuegos = $("#qz-modal-juegos");
+                }
+
+                abrirModal($modalPodio);
+                cerrarModal($modalJuegos);
+            },
+            cerrarTodo: function () {
+                cerrarModal($("#si-modal-podio, #si-modal-juegos, #qz-modal-podio, #qz-modal-juegos"));
+            }
+        };
+
+        window.DrinkableModales = api;
+        return api;
+    })(window, jQuery);
+
     var jugadoresGuardados = JSON.parse(sessionStorage.getItem("siporhit_jugadores")) || [];
-    var rondasGuardadas = Number(sessionStorage.getItem("siporhit_rondas") || 10);
+    var configGuardada = JSON.parse(sessionStorage.getItem("siporhit_quiz_config")) || {};
+    var rondasGuardadas = Number(
+        sessionStorage.getItem("siporhit_rondas_objetivo") ||
+        configGuardada.rondas ||
+        sessionStorage.getItem("siporhit_rondas") ||
+        10
+    );
 
     var jugadores = [];
     var totalRondas = Math.min(Math.max(rondasGuardadas || 10, 1), maxRondasPermitidas);
@@ -40,11 +306,13 @@ $(function () {
     var turnoDentroDeRonda = 0;
     var turnoGlobal = 1;
     var partidaTerminada = false;
+    var partidaFinalizada = false;
     var animando = false;
     var respondidoEnTurno = false;
     var tiempoRestante = duracionCrono;
     var intervaloCrono = null;
     var timeoutGiro = null;
+    var timeoutModalFin = null;
 
     var poolPreguntas = { truth: [], dare: [] };
     var vistasPreguntas = { truth: new Set(), dare: new Set() };
@@ -105,6 +373,18 @@ $(function () {
 
     function calcularTotalTurnos() {
         return jugadores.length * totalRondas;
+    }
+
+    function esUltimoTurno() {
+        return turnoGlobal >= calcularTotalTurnos();
+    }
+
+    function limpiarEstadoPartida() {
+        try {
+            sessionStorage.removeItem("siporhit_preguntas");
+            sessionStorage.removeItem("siporhit_preguntas_url");
+            sessionStorage.removeItem("siporhit_rondas_objetivo");
+        } catch (e) {}
     }
 
     function obtenerIconoPodio(posicion, puntos) {
@@ -180,13 +460,6 @@ $(function () {
 
         for (var i = 0; i < ordenVisual.length; i++) {
             var item = ordenVisual[i];
-            html = html +
-                "<div class='si-podio-item si-podio-item--" + item.puesto + "'>" +
-                    "<img src='" + item.icono + "' alt='Puesto " + item.puesto + "' class='si-podio-icono'>" +
-                    "<img src='" + item.jugador.img + "' alt='" + item.jugador.nombre + "' class='si-podio-avatar'>" +
-                    "<span class='si-podio-nombre'>" + item.jugador.nombre + "</span>" +
-                    "<span class='si-podio-puntos'>" + item.jugador.puntos + " pts</span>" +
-                "</div>";
         }
 
         $podio.html(html).addClass("visible");
@@ -194,6 +467,24 @@ $(function () {
 
     function ocultarPodio() {
         $podio.removeClass("visible").empty();
+    }
+
+    function abrirModalPodioFinal(guardarMemoria) {
+        if (window.DrinkableModales && typeof window.DrinkableModales.abrirPodio === "function") {
+            window.DrinkableModales.abrirPodio(jugadores, {
+                prefijo: "si",
+                guardarMemoria: guardarMemoria !== false,
+                sumarAlHistorico: guardarMemoria !== false,
+                iconosPodio: iconosPodioPng,
+                iconosRanking: iconosPodioPng
+            });
+        }
+    }
+
+    function cerrarModalPodioFinal() {
+        if (window.DrinkableModales && typeof window.DrinkableModales.cerrarTodo === "function") {
+            window.DrinkableModales.cerrarTodo();
+        }
     }
 
     function actualizarBordeCrono() {
@@ -319,6 +610,7 @@ $(function () {
     }
 
     function pintarTurnoActual() {
+        if (partidaFinalizada) return;
         var jugadorActivo = jugadores[turnoDentroDeRonda];
         if ($infoPartida.length > 0) {
             $infoPartida.text("UP TO " + maxJugadoresPermitidos + " PARTICIPANTS");
@@ -332,6 +624,8 @@ $(function () {
     function resetearTablero() {
         clearTimeout(timeoutGiro);
         timeoutGiro = null;
+        clearTimeout(timeoutModalFin);
+        timeoutModalFin = null;
         animando = false;
         respondidoEnTurno = false;
         ocultarPodio();
@@ -348,7 +642,7 @@ $(function () {
     }
 
     function manejarEleccion(tipo, $elegido, $otro) {
-        if (partidaTerminada || animando) return;
+        if (partidaTerminada || partidaFinalizada || animando) return;
         animando = true;
         detenerCrono();
         clearTimeout(timeoutGiro);
@@ -370,7 +664,7 @@ $(function () {
 
         timeoutGiro = setTimeout(async function () {
             timeoutGiro = null;
-            if (partidaTerminada || turnoMarcador !== turnoGlobal) {
+            if (partidaTerminada || partidaFinalizada || turnoMarcador !== turnoGlobal) {
                 animando = false;
                 return;
             }
@@ -378,7 +672,7 @@ $(function () {
             $preguntaContenedor.addClass("activo");
 
             var pregunta = await preguntaPromise;
-            if (partidaTerminada || turnoMarcador !== turnoGlobal) {
+            if (partidaTerminada || partidaFinalizada || turnoMarcador !== turnoGlobal) {
                 animando = false;
                 return;
             }
@@ -389,7 +683,7 @@ $(function () {
     }
 
     function manejarRespuesta(esCorrecto) {
-        if (partidaTerminada || respondidoEnTurno) return;
+        if (partidaTerminada || partidaFinalizada || respondidoEnTurno) return;
         respondidoEnTurno = true;
         detenerCrono();
 
@@ -406,14 +700,24 @@ $(function () {
             $btnRight.addClass("no-seleccionado");
         }
 
-        var esUltimo = turnoGlobal >= calcularTotalTurnos();
-        setTextoSiguiente(esUltimo ? "FINISH GAME" : "NEXT QUESTION");
+        var ultimo = esUltimoTurno();
+        setTextoSiguiente(ultimo ? "FINISH GAME" : "NEXT QUESTION");
         $btnSiguiente.prop("disabled", false).addClass("visible");
+
+        if (ultimo) {
+            clearTimeout(timeoutModalFin);
+            timeoutModalFin = setTimeout(function () {
+                timeoutModalFin = null;
+                mostrarResumenFinal();
+            }, 700);
+        }
     }
 
     function mostrarResumenFinal() {
         clearTimeout(timeoutGiro);
         timeoutGiro = null;
+        clearTimeout(timeoutModalFin);
+        timeoutModalFin = null;
         animando = false;
         partidaTerminada = true;
         detenerCrono();
@@ -433,6 +737,14 @@ $(function () {
         $btnWrong.hide();
         setTextoSiguiente("PLAY AGAIN");
         $btnSiguiente.prop("disabled", false).addClass("visible");
+
+        if (!partidaFinalizada) {
+            partidaFinalizada = true;
+            limpiarEstadoPartida();
+            abrirModalPodioFinal(true);
+        } else {
+            abrirModalPodioFinal(false);
+        }
     }
 
     $btnTruth.on("click", function () {
@@ -463,17 +775,19 @@ $(function () {
             turnoDentroDeRonda = 0;
             turnoGlobal = 1;
             partidaTerminada = false;
+            partidaFinalizada = false;
             poolPreguntas.truth = [];
             poolPreguntas.dare = [];
             vistasPreguntas.truth.clear();
             vistasPreguntas.dare.clear();
+            cerrarModalPodioFinal();
             resetearTablero();
             pintarTurnoActual();
             precargarPreguntasCalculadas();
             return;
         }
 
-        if (turnoGlobal >= calcularTotalTurnos()) {
+        if (esUltimoTurno()) {
             mostrarResumenFinal();
             return;
         }
@@ -487,6 +801,18 @@ $(function () {
 
         resetearTablero();
         pintarTurnoActual();
+    });
+
+    $(window).on("pagehide", function () {
+        detenerCrono();
+        clearTimeout(timeoutGiro);
+        clearTimeout(timeoutModalFin);
+    });
+
+    $(window).on("pageshow", function (evento) {
+        if (evento.originalEvent && evento.originalEvent.persisted) {
+            detenerCrono();
+        }
     });
 
     inicializarJugadores();
