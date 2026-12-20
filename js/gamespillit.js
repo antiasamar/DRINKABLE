@@ -236,7 +236,7 @@ $(function () {
                 }
             }
 
-            var $fallback = $("#si-btn-siguiente:visible, #qz-btn-siguiente:visible, #si-btn-truth:visible, #si-btn-dare:visible").first();
+            var $fallback = $("#si-btn-view-podium:visible, #si-btn-siguiente:visible, #qz-btn-siguiente:visible, #si-btn-truth:visible, #si-btn-dare:visible").first();
             if ($fallback.length) {
                 $fallback.trigger("focus");
             }
@@ -402,6 +402,18 @@ $(function () {
             $preguntaTarjeta.append($podio);
         }
     }
+
+    var $btnVerPodio = $("#si-btn-view-podium");
+    if ($btnVerPodio.length === 0 && $preguntaTarjeta.length > 0) {
+        $btnVerPodio = $("<button type='button' id='si-btn-view-podium' class='si-btn-view-podium'>VIEW PODIUM</button>");
+        var $respuestasFinal = $preguntaTarjeta.find(".si-pregunta-respuestas");
+        if ($respuestasFinal.length > 0) {
+            $respuestasFinal.before($btnVerPodio);
+        } else {
+            $preguntaTarjeta.append($btnVerPodio);
+        }
+    }
+    $btnVerPodio.hide();
 
     $circuloCrono.attr("stroke-dasharray", perimetroCirculo);
     $circuloCrono.attr("stroke-dashoffset", 0);
@@ -694,12 +706,14 @@ $(function () {
         ocultarPodio();
 
         $preguntaContenedor.removeClass("activo");
+        $preguntaTarjeta.removeClass("is-game-over");
         $eleccion.css({ opacity: "1", "pointer-events": "auto" });
         $btnTruth.removeClass("elegida-expandiendo no-elegida");
         $btnDare.removeClass("elegida-expandiendo no-elegida");
+        $btnVerPodio.hide().prop("disabled", true);
         $btnRight.show().prop("disabled", false).removeClass("seleccionado no-seleccionado");
         $btnWrong.show().prop("disabled", false).removeClass("seleccionado no-seleccionado");
-        $btnSiguiente.prop("disabled", true).removeClass("visible");
+        $btnSiguiente.prop("disabled", true).removeClass("visible is-finished");
         setTextoSiguiente("NEXT QUESTION");
         prepararCronoReposo();
     }
@@ -713,9 +727,10 @@ $(function () {
 
         var turnoMarcador = turnoGlobal;
         respondidoEnTurno = false;
+        $btnVerPodio.hide();
         $btnRight.prop("disabled", false).removeClass("seleccionado no-seleccionado");
         $btnWrong.prop("disabled", false).removeClass("seleccionado no-seleccionado");
-        $btnSiguiente.prop("disabled", true).removeClass("visible");
+        $btnSiguiente.prop("disabled", true).removeClass("visible is-finished");
 
         $preguntaEtiqueta.text(tipo);
         $preguntaTexto.text("Loading...");
@@ -786,19 +801,18 @@ $(function () {
         detenerCrono();
         pintarScoreboard();
 
-        var ganador = jugadores.slice().sort(function (a, b) {
-            return b.puntos - a.puntos;
-        })[0];
-
         $eleccion.css({ opacity: "0", "pointer-events": "none" });
         $preguntaContenedor.addClass("activo");
+        $preguntaTarjeta.addClass("is-game-over");
         $preguntaEtiqueta.text("GAME OVER");
-        $preguntaTexto.text(ganador ? ("Winner: " + ganador.nombre + " (" + ganador.puntos + " pts)") : "Final scores");
+        $preguntaTexto.text("Final scores");
 
         $btnRight.hide();
         $btnWrong.hide();
-        setTextoSiguiente("PLAY AGAIN");
-        $btnSiguiente.prop("disabled", false).addClass("visible");
+        $btnVerPodio.show().prop("disabled", false);
+
+        setTextoSiguiente("FINISHED");
+        $btnSiguiente.prop("disabled", true).addClass("visible is-finished");
 
         if (!partidaFinalizada) {
             partidaFinalizada = true;
@@ -807,6 +821,10 @@ $(function () {
             abrirModalPodioFinal(false);
         }
     }
+
+    $btnVerPodio.on("click", function () {
+        abrirModalPodioFinal(false);
+    });
 
     $btnTruth.on("click", function () {
         manejarEleccion("TRUTH", $btnTruth, $btnDare);
@@ -825,28 +843,8 @@ $(function () {
     });
 
     $btnSiguiente.on("click", function () {
-        if ($btnSiguiente.prop("disabled") || animando) return;
+        if ($btnSiguiente.prop("disabled") || animando || partidaTerminada) return;
         $btnSiguiente.prop("disabled", true);
-
-        if (partidaTerminada) {
-            for (var i = 0; i < jugadores.length; i++) {
-                jugadores[i].puntos = 0;
-            }
-            rondaActual = 0;
-            turnoDentroDeRonda = 0;
-            turnoGlobal = 1;
-            partidaTerminada = false;
-            partidaFinalizada = false;
-            poolPreguntas.truth = [];
-            poolPreguntas.dare = [];
-            vistasPreguntas.truth.clear();
-            vistasPreguntas.dare.clear();
-            cerrarModalPodioFinal();
-            resetearTablero();
-            pintarTurnoActual();
-            precargarPreguntasCalculadas();
-            return;
-        }
 
         if (esUltimoTurno()) {
             mostrarResumenFinal();
@@ -881,3 +879,4 @@ $(function () {
     pintarTurnoActual();
     precargarPreguntasCalculadas();
 });
+
