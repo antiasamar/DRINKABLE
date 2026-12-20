@@ -43,12 +43,6 @@ $(function () {
             tercero: "media/podio/llamarosa.png"
         };
 
-        var ICONOS_RANKING_DEFECTO = {
-            primero: "media/podio/trofeorosa.png",
-            segundo: "media/podio/estrellarosa.png",
-            tercero: "media/podio/llamarosa.png"
-        };
-
         function resolverPrefijo(prefijoForzado) {
             if (prefijoForzado === "si" || prefijoForzado === "qz") {
                 return prefijoForzado;
@@ -248,7 +242,7 @@ $(function () {
                 }
             });
 
-            $("#si-modal-juegos, #qz-modal-juegos").on("click", ".si-juego-card, .qz-juego-card", function () {
+            $("#si-modal-juegos, #qz-modal-juegos").on("click", ".si-juego-card, .si-juego-card", function () {
                 var destino = $(this).attr("data-juego");
                 if (destino) {
                     window.location.href = destino;
@@ -264,7 +258,7 @@ $(function () {
                 var prefijo = resolverPrefijo(opts.prefijo);
                 var ranking = ordenarJugadores(listaJugadores);
                 var iconosPodio = $.extend({}, ICONOS_PODIO_DEFECTO, opts.iconosPodio || {});
-                var iconosRanking = $.extend({}, ICONOS_RANKING_DEFECTO, opts.iconosRanking || {});
+                var iconosRanking = $.extend({}, ICONOS_PODIO_DEFECTO, opts.iconosRanking || {});
 
                 if (opts.guardarMemoria !== false) {
                     guardarAcumulados(ranking, Boolean(opts.sumarAlHistorico));
@@ -292,10 +286,8 @@ $(function () {
     })(window, jQuery);
 
     var jugadoresGuardados = JSON.parse(sessionStorage.getItem("siporhit_jugadores")) || [];
-    var configGuardada = JSON.parse(sessionStorage.getItem("siporhit_quiz_config")) || {};
     var rondasGuardadas = Number(
         sessionStorage.getItem("siporhit_rondas_objetivo") ||
-        configGuardada.rondas ||
         sessionStorage.getItem("siporhit_rondas") ||
         10
     );
@@ -379,14 +371,6 @@ $(function () {
         return turnoGlobal >= calcularTotalTurnos();
     }
 
-    function limpiarEstadoPartida() {
-        try {
-            sessionStorage.removeItem("siporhit_preguntas");
-            sessionStorage.removeItem("siporhit_preguntas_url");
-            sessionStorage.removeItem("siporhit_rondas_objetivo");
-        } catch (e) {}
-    }
-
     function obtenerIconoPodio(posicion, puntos) {
         var rutaPng = "";
 
@@ -436,33 +420,6 @@ $(function () {
                 "</li>";
         }
         $scoreLista.html(html);
-    }
-
-    function pintarPodioFinal() {
-        if ($podio.length === 0) return;
-
-        var top3 = jugadores.slice().sort(function (a, b) {
-            if (b.puntos !== a.puntos) return b.puntos - a.puntos;
-            return a.id - b.id;
-        }).slice(0, 3);
-
-        var claves = ["primero", "segundo", "tercero"];
-        var puestos = top3.map(function (jugador, idx) {
-            return {
-                jugador: jugador,
-                puesto: idx + 1,
-                icono: iconosPodioPng[claves[idx]]
-            };
-        });
-
-        var ordenVisual = (puestos.length === 3) ? [puestos[1], puestos[0], puestos[2]] : puestos;
-        var html = "";
-
-        for (var i = 0; i < ordenVisual.length; i++) {
-            var item = ordenVisual[i];
-        }
-
-        $podio.html(html).addClass("visible");
     }
 
     function ocultarPodio() {
@@ -731,7 +688,6 @@ $(function () {
         $preguntaContenedor.addClass("activo");
         $preguntaEtiqueta.text("GAME OVER");
         $preguntaTexto.text(ganador ? ("Winner: " + ganador.nombre + " (" + ganador.puntos + " pts)") : "Final scores");
-        pintarPodioFinal();
 
         $btnRight.hide();
         $btnWrong.hide();
@@ -740,7 +696,6 @@ $(function () {
 
         if (!partidaFinalizada) {
             partidaFinalizada = true;
-            limpiarEstadoPartida();
             abrirModalPodioFinal(true);
         } else {
             abrirModalPodioFinal(false);
