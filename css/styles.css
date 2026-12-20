@@ -149,6 +149,9 @@ b {
 }
 
 /* ---------- [HOME HERO]---------- */
+
+/* AQUI ESTA  */ 
+
 #home_hero {
     padding: 1rem 2.5rem;
     /* position: relative; */
@@ -166,6 +169,7 @@ b {
     flex: 1;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     max-width: 700px;
 }
 
@@ -270,6 +274,7 @@ b {
     width: 100%;
     max-width: 1400px;
     margin: 1rem auto 4rem;
+    margin-bottom: 0;
     padding: 0 2.5rem;
     box-sizing: border-box;
 }
@@ -481,6 +486,13 @@ b {
 
 /* ---------- [SEPARADPOR PERSONAJES]---------- */
 
+.imagen-personajes img {
+    width: 100%;
+    max-width: 50%;
+    display: flex;
+    justify-self: center;
+    margin-bottom: 2rem;
+}
 
 
 /* ---------- [DISCLAIMER]---------- */
@@ -2914,9 +2926,18 @@ b {
 /* ----------[RESPONSIVE HOME] ------------------------------------------------------------- */
 
 @media (max-width: 1205px) {
+
+    /* AQUI ESTA  */
+
     .hero_contenedor {
         flex-direction: column;
+        align-items: center;
+        margin-bottom: 20vw;
     }
+
+   .hero_personajes {
+     right: 40vw;
+   }
 
 }
 
@@ -3096,7 +3117,22 @@ b {
     }
 }
 
+@media (max-width: 860px) {
+
+    /* AQUI ESTA  */
+
+    .hero_personajes {
+        transform: scale(0.80);
+    }
+}
+
 @media (max-width: 680px) {
+
+    /* AQUI ESTA  */
+
+    .hero_contenedor {
+        margin-bottom: 0px;
+    }
 
     .hero_texto h1 {
         font-size: 90px;
@@ -3106,8 +3142,13 @@ b {
         font-size: 16px;
     }
 
-     .hero_texto .hero_descripcion {
+    .hero_texto .hero_descripcion {
         margin-top: -20px;
+    }
+
+    .hero_personajes {
+        top: -80px;
+        transform: scale(0.60);
     }
 
     .lobby_box {
@@ -3151,6 +3192,8 @@ b {
 }
 
 @media (max-width: 600px) {
+
+
     .home_acordeon-cabecera {
         flex-wrap: wrap;
         align-items: center;
@@ -3193,6 +3236,18 @@ b {
 }
 
 @media (max-width: 460px) {
+
+    /* AQUI ESTA  */
+
+    .hero_contenedor {
+        margin-top: -40px;
+        margin-bottom: -80px;
+    }
+
+    .hero_personajes {
+        top: -120px;
+        transform: scale(0.50);
+    }
 
     .hero_texto h1 {
         font-size: 60px;
