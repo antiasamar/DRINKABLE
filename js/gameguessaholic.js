@@ -356,7 +356,21 @@ $(function () {
             jugadorActivo.puntos += puntosPorAcierto;
         }
 
-        $accionesRonda.find(".ga-btn-estado").prop("disabled", true);
+        var $btnOk = $accionesRonda.find("#ga-btn-acertada");
+        var $btnSip = $accionesRonda.find("#ga-btn-beber");
+
+        $accionesRonda.find(".ga-btn-estado")
+            .prop("disabled", true)
+            .removeClass("seleccionado no-seleccionado");
+
+        if (acerto) {
+            $btnOk.addClass("seleccionado");
+            $btnSip.addClass("no-seleccionado");
+        } else {
+            $btnSip.addClass("seleccionado");
+            $btnOk.addClass("no-seleccionado");
+        }
+
         $estadoJuego.text(mensaje);
         pintarScoreboard();
 
@@ -403,7 +417,9 @@ $(function () {
             }
             palabraActual = palabra;
             $preguntaTexto.text(palabraActual);
-            $accionesRonda.find(".ga-btn-estado").prop("disabled", false);
+            $accionesRonda.find(".ga-btn-estado")
+                .prop("disabled", false)
+                .removeClass("seleccionado no-seleccionado");
             cargandoPalabra = false;
             iniciarCrono();
         });

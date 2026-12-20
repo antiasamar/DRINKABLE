@@ -1666,36 +1666,8 @@ b {
     margin-top: 8px;
 }
 
-.ga-btn-estado {
-    border: 1px solid var(--color-texto);
-    border-radius: 14px;
-    padding: 15px 16px;
-    font-family: var(--fuente-subtitulos-body);
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--color-texto);
-    cursor: pointer;
-    transition: var(--transicion);
-}
 
-.ga-btn-estado:hover:not(:disabled) {
-    transform: translateY(-2px);
-}
 
-.ga-btn-estado:disabled {
-    opacity: 0.55;
-    cursor: default;
-}
-
-.ga-btn-estado--ok {
-    background-color: var(--color-right);
-}
-
-.ga-btn-estado--sip {
-    background-color: var(--color-wrong);
-}
 
 .ga-btn-next {
     background-color: var(--color-verde);
@@ -1705,30 +1677,29 @@ b {
     background-color: var(--color-verde);
 }
 
-.ga-modal--podio {
+.qz-modal-backdrop .qz-modal.ga-modal--podio {
     background: var(--color-l-verde);
 }
 
-#guessaholic-game  .qz-podio-titulo .ga-badge-podio {
+.qz-modal.ga-modal--podio .qz-badge-podio,
+.qz-modal.ga-modal--podio .qz-badge-naranja,
+.qz-modal.ga-modal--podio #qz-podio-titulo {
     background: var(--color-verde);
     color: var(--color-texto);
 }
 
-.ga-badge-podio {
-    background: var(--color-verde);
-}
-
-.ga-ranking-final-box {
-    background: var(--color-verde);
-}
-
-.ga-modal--podio .qz-podio-nombre {
+.qz-modal.ga-modal--podio .qz-podio-nombre {
     background: var(--color-l-verde);
 }
 
-.ga-modal--podio .qz-podio-escalon {
+.qz-modal.ga-modal--podio .qz-podio-escalon {
     background: var(--color-verde);
     color: var(--color-l-verde);
+}
+
+.qz-modal.ga-modal--podio .qz-ranking-final-box,
+.ga-modal--podio .qz-ranking-final-box {
+    background: var(--color-verde);
 }
 
 @media (max-width: 600px) {
@@ -2599,7 +2570,7 @@ b {
     width: 100%;
 }
 
-.si-btn-respuesta {
+.si-btn-respuesta, .ga-btn-estado {
     font-family: var(--fuente-subtitulos-body);
     font-size: 20px;
     font-weight: 800;
@@ -2613,15 +2584,15 @@ b {
     transition: transform var(--transicion), opacity var(--transicion);
 }
 
-.si-btn-right {
+.si-btn-right, .ga-btn-estado--ok {
     background-color: var(--color-right);
 }
 
-.si-btn-wrong {
+.si-btn-wrong, .ga-btn-estado--sip {
     background-color: var(--color-wrong);
 }
 
-.si-btn-respuesta:hover:not(:disabled) {
+.si-btn-respuesta:hover:not(:disabled), .ga-btn-estado:hover:not(:disabled){
     transform: translateY(-2px);
 }
 
@@ -2630,7 +2601,7 @@ b {
     transform: scale(1.02);
 }
 
-.si-btn-respuesta.no-seleccionado {
+.si-btn-respuesta.no-seleccionado, .ga-btn-estado.no-seleccionado {
     opacity: 0.45;
 }
 
@@ -2911,7 +2882,7 @@ b {
         gap: 0.65rem;
     }
 
-    .si-btn-respuesta {
+    .si-btn-respuesta, .ga-btn-estado {
         font-size: 14px;
         letter-spacing: 0.01em;
         padding: 0.65rem 0.75rem;
@@ -2928,7 +2899,7 @@ b {
         gap: 0.45rem;
     }
 
-    .si-btn-respuesta {
+    .si-btn-respuesta, .ga-btn-estado {
         font-size: 12px;
         padding: 0.5rem 0.55rem;
         border-radius: 8px;
